@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Ivy Cyber LLC -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+<title id="title">PrivacySafe Locker Plus tier</title>
+<desc id="desc">A smiling face with nerd glasses</desc>
+<circle cx="80" cy="80" r="63" fill="#242320" stroke="#FB521F" stroke-width="5"/>
+<circle cx="80" cy="80" r="51" fill="#FAF9F5"/>
+<path d="M72 35 Q83 22 93 36" fill="none" stroke="#242320" stroke-width="6" stroke-linecap="round"/>
+<rect x="42" y="60" width="33" height="29" rx="9" fill="none" stroke="#242320" stroke-width="6"/>
+<rect x="85" y="60" width="33" height="29" rx="9" fill="none" stroke="#242320" stroke-width="6"/>
+<path d="M75 69 Q80 65 85 69" fill="none" stroke="#242320" stroke-width="5" stroke-linecap="round"/>
+<circle cx="59" cy="75" r="4" fill="#242320"/>
+<circle cx="101" cy="75" r="4" fill="#242320"/>
+<path d="M63 103 Q80 117 98 103" fill="none" stroke="#242320" stroke-width="6" stroke-linecap="round"/>
+<path d="M45 39 L49 46 M53 35 L54 42" fill="none" stroke="#FB521F" stroke-width="4" stroke-linecap="round"/>
+</svg>

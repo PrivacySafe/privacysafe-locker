@@ -1,0 +1,106 @@
+# PrivacySafe Locker Apache 2.4 vhost template. Enable mod_ssl, headers,
+# proxy, proxy_http, rewrite; supply certificates and review before activation.
+# Apache cannot refuse TLS for an unknown name before showing a certificate (nginx can), and has no
+# built-in per-address rate limits (Locker's own limits apply). The installer enables mod_ssl,
+# mod_headers, mod_proxy, mod_proxy_http, mod_rewrite and mod_reqtimeout, and the server-wide
+# settings in zz-privacysafe-locker-hardening.conf.
+#
+# Any other name, or the bare IP address: refused, with no content.
+<VirtualHost *:80>
+    ServerName default.invalid
+    CustomLog /dev/null common
+    ErrorLog /dev/null
+    <Location "/">
+        Require all denied
+    </Location>
+</VirtualHost>
+<VirtualHost *:443>
+    ServerName default.invalid
+    CustomLog /dev/null common
+    ErrorLog /dev/null
+    SSLEngine on
+    SSLCertificateFile __CERT__
+    SSLCertificateKeyFile __KEY__
+    SSLProtocol -all +TLSv1.3
+    # Key exchange: post-quantum hybrids first (OpenSSL 3.5+), never P-256.
+    SSLOpenSSLConfCmd Groups __TLS_GROUPS__
+    SSLSessionTickets off
+    SSLStrictSNIVHostCheck on
+    <Location "/">
+        Require all denied
+    </Location>
+</VirtualHost>
+<VirtualHost *:80>
+    ServerName __DOMAIN__
+    ServerAlias __WWW_DOMAIN__
+    CustomLog /dev/null common
+    ErrorLog /dev/null
+    RequestReadTimeout header=15-20,MinRate=500
+    RewriteEngine On
+    # Same host first (an HSTS preload rule); an alias then redirects to the main address over HTTPS.
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+</VirtualHost>
+__WWW_TLS_REDIRECT__<VirtualHost *:443>
+    ServerName __DOMAIN__
+    CustomLog /dev/null common
+    ErrorLog /dev/null
+    SSLEngine on
+    SSLCertificateFile __CERT__
+    SSLCertificateKeyFile __KEY__
+    SSLProtocol -all +TLSv1.3
+    # Key exchange: post-quantum hybrids first (OpenSSL 3.5+), never P-256.
+    SSLOpenSSLConfCmd Groups __TLS_GROUPS__
+    SSLSessionTickets off
+    SSLCompression off
+    RequestReadTimeout header=15-20,MinRate=500 body=120,MinRate=500
+    LimitRequestFields 64
+    LimitRequestBody __BODY_LIMIT_BYTES__
+    ProxyRequests Off
+    ProxyPreserveHost On
+    ProxyTimeout 1800
+    # Locker sees the real visitor address only, never one the visitor supplied.
+    RequestHeader unset X-Forwarded-For early
+    RequestHeader set X-Forwarded-Proto "https"
+    # One copy of each header: HSTS and these are Apache's; Locker itself sets
+    # Content-Security-Policy, X-Frame-Options, Referrer-Policy, X-Content-Type-Options and
+    # X-DNS-Prefetch-Control. The Node application adds Onion-Location when an onion site is configured.
+    Header unset Strict-Transport-Security
+    Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+    Header unset Cross-Origin-Opener-Policy
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header unset Cross-Origin-Resource-Policy
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+    Header unset Origin-Agent-Cluster
+    Header always set Origin-Agent-Cluster "?1"
+    Header unset Permissions-Policy
+    Header always set Permissions-Policy "camera=(self), microphone=(self), clipboard-read=(self), clipboard-write=(self), web-share=(self), fullscreen=(self), autoplay=(self), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), accelerometer=(), gyroscope=(), magnetometer=(), ambient-light-sensor=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), idle-detection=(), local-fonts=(), encrypted-media=(), publickey-credentials-create=(), publickey-credentials-get=(), otp-credentials=(), window-management=(), browsing-topics=(), attribution-reporting=(), join-ad-interest-group=(), run-ad-auction=(), private-state-token-issuance=(), private-state-token-redemption=(), interest-cohort=(), language-model=(), summarizer=(), writer=(), rewriter=(), proofreader=(), translator=(), language-detector=()"
+    Header unset X-Robots-Tag
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive, nocache, nosnippet, noimageindex, noai, noimageai"
+    # The public About page and its sitemap: indexable by search engines (AI agents are still refused).
+    <LocationMatch "^/(about/|sitemap\.xml$)">
+        Header always set X-Robots-Tag "noai, noimageai"
+    </LocationMatch>
+    <Location "/store/">
+        Header unset Content-Type
+        Header always set Content-Type "application/octet-stream"
+        Header unset Content-Disposition
+        Header always set Content-Disposition "attachment"
+        Header unset Content-Security-Policy
+        Header always set Content-Security-Policy "default-src 'none'; sandbox"
+        Header unset X-Content-Type-Options
+        Header always set X-Content-Type-Options "nosniff"
+        Header unset X-Frame-Options
+        Header always set X-Frame-Options "DENY"
+        Header unset Referrer-Policy
+        Header always set Referrer-Policy "no-referrer"
+        Header unset Cache-Control
+        Header always set Cache-Control "private, no-store"
+    </Location>
+    # Privacy Pass: access, provisioning and token issuance go to the issuer service.
+__GUARD_APACHE_CHECK__    ProxyPass /api/provision/ http://__ISSUER_ADDR__/api/provision/
+    ProxyPass /api/access/ http://__ISSUER_ADDR__/api/access/
+    ProxyPassReverse /api/access/ http://__ISSUER_ADDR__/api/access/
+    ProxyPass /.well-known/private-token-issuer-directory http://__ISSUER_ADDR__/.well-known/private-token-issuer-directory
+    ProxyPass / http://127.0.0.1:8080/
+    ProxyPassReverse / http://127.0.0.1:8080/
+</VirtualHost>

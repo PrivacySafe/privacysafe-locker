@@ -1,0 +1,30 @@
+{
+  "name": "psafe-locker",
+  "version": "0.3.1",
+  "description": "Private files and memos with client-side encryption and metadata minimization",
+  "main": "server.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PrivacySafe/privacysafe-locker.git"
+  },
+  "author": "Ivy Cyber LLC <support@ivycyber.com>",
+  "license": "AGPL-3.0-or-later",
+  "bugs": {
+    "url": "https://github.com/PrivacySafe/privacysafe-locker/issues"
+  },
+  "dependencies": {
+    "busboy": "1.6.0",
+    "express": "4.22.3"
+  },
+  "engines": {
+    "node": ">=26.14.0"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 *.test.js abuse/*.test.js"
+  },
+  "homepage": "https://privacysafe.locker",
+  "contributors": [
+    "Andre Drapeau (Up1)",
+    "Keith Morrow (Up1)"
+  ]
+}

@@ -1,0 +1,69 @@
+[Unit]
+Description=PrivacySafe Locker abuse protection (no privileges; automatic blocks in memory only, no logs)
+Documentation=file://__PREFIX__/docs/ABUSE_PROTECTION.md
+After=network-pre.target privacysafe-locker-enforce.service systemd-tmpfiles-setup.service
+Wants=network-pre.target
+Before=nginx.service apache2.service privacysafe-locker.service privacysafe-locker-upload.service privacysafe-locker-issuer.service
+StartLimitIntervalSec=60
+StartLimitBurst=10
+[Service]
+Type=simple
+User=locker-guard
+Group=locker-guard-events
+ExecStart=__NODE__ __PREFIX__/server/abuse/guard.js /etc/privacysafe-locker/abuse.conf
+Restart=always
+RestartSec=2
+# No journal entries: the guard never prints an address, and its output is discarded anyway.
+StandardOutput=null
+StandardError=null
+UMask=0077
+# Memory-backed folders: the events socket (group locker-guard-events; a container may mount this
+# folder) and the administrator socket (the guard makes its folder 0700). Kept over restarts so the
+# web server's upstream path never disappears.
+RuntimeDirectory=privacysafe-locker-guard privacysafe-locker-guard-admin
+RuntimeDirectoryMode=0750
+RuntimeDirectoryPreserve=yes
+# The administrator rules compiled for the web server, and timed rules not saved to disk
+# (/run/privacysafe-locker-guard-policy, created at boot by systemd-tmpfiles).
+ReadWritePaths=-/run/privacysafe-locker-guard-policy
+# /var/lib/privacysafe-locker-guard: only the administrator's current rules and the ASN dataset.
+StateDirectory=privacysafe-locker-guard
+StateDirectoryMode=0700
+MemoryAccounting=yes
+MemoryMax=512M
+MemorySwapMax=0
+TasksAccounting=yes
+TasksMax=64
+LimitNOFILE=4096
+LimitCORE=0
+NoNewPrivileges=yes
+# No privileges at all. With the nftables backend, the separate enforcement helper
+# (privacysafe-locker-enforce.service) is the only part with CAP_NET_ADMIN.
+CapabilityBoundingSet=
+AmbientCapabilities=
+# Group locker-enforce: may open the enforcement helper's socket.
+SupplementaryGroups=__GUARD_GROUPS__
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RemoveIPC=yes
+# Local sockets, and netlink only to read this host's own addresses (it refuses to block them).
+IPAddressDeny=any
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictSUIDSGID=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+[Install]
+WantedBy=multi-user.target

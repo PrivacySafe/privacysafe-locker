@@ -1,0 +1,179 @@
+WEBVTT
+
+NOTE PrivacySafe Locker, video 2: Privacy Without a Personal Profile Planned timing; re-time to the recorded voiceover.
+
+1
+00:00:02.000 --> 00:00:07.417
+What if an online service did
+not need to know who you were?
+
+2
+00:00:07.867 --> 00:00:09.467
+No personal profile.
+
+3
+00:00:09.917 --> 00:00:11.517
+No email-based sign-in.
+
+4
+00:00:11.967 --> 00:00:13.567
+No phone number.
+
+5
+00:00:14.017 --> 00:00:16.933
+No permanent record of
+everything you share.
+
+6
+00:00:18.383 --> 00:00:21.717
+PrivacySafe Locker is
+built around a simple idea.
+
+7
+00:00:22.167 --> 00:00:26.333
+Information we never collect
+cannot be stolen from our records.
+
+8
+00:00:31.283 --> 00:00:37.533
+To open a Locker someone sends you,
+you do not need an account at all.
+
+9
+00:00:38.983 --> 00:00:42.035
+If you have access to create Lockers,
+
+10
+00:00:42.035 --> 00:00:46.900
+you use an access code and a
+selection of words or emojis.
+
+11
+00:00:47.350 --> 00:00:50.683
+These are your Access
+Words or Access Emojis.
+
+12
+00:00:51.133 --> 00:00:54.467
+They establish your
+permission to use the service.
+
+13
+00:00:57.917 --> 00:01:00.417
+They do not unlock your files.
+
+14
+00:01:00.867 --> 00:01:02.950
+That is an important difference.
+
+15
+00:01:03.400 --> 00:01:06.462
+Your access and your
+information remain separate.
+
+16
+00:01:11.413 --> 00:01:13.306
+When you create a Locker,
+
+17
+00:01:13.306 --> 00:01:18.079
+the service needs to establish
+that you are allowed to upload.
+
+18
+00:01:18.529 --> 00:01:23.529
+But it does not need your access
+credentials to accompany the file.
+
+19
+00:01:23.979 --> 00:01:26.292
+Locker separates these two functions.
+
+20
+00:01:26.742 --> 00:01:31.367
+One service authorizes your access and
+provides an anonymous upload token.
+
+21
+00:01:31.817 --> 00:01:35.983
+Another service accepts the token
+and stores your encrypted file.
+
+22
+00:01:36.433 --> 00:01:39.350
+The token does not identify your access.
+
+23
+00:01:39.800 --> 00:01:43.039
+This means Locker does
+not need to maintain a
+
+24
+00:01:43.039 --> 00:01:47.717
+stored record of which files
+belong to which access credentials.
+
+25
+00:01:52.667 --> 00:01:57.667
+You should not be permanently tied
+to a set of access credentials.
+
+26
+00:01:58.117 --> 00:02:00.617
+Locker gives you a revocation code.
+
+27
+00:02:01.067 --> 00:02:05.233
+If your access is compromised,
+you can permanently revoke it.
+
+28
+00:02:08.683 --> 00:02:11.058
+Your previously shared files are still
+
+29
+00:02:11.058 --> 00:02:14.308
+protected by their own
+independent encryption keys.
+
+30
+00:02:14.758 --> 00:02:19.758
+You can request new access without
+carrying forward an old sharing history.
+
+31
+00:02:24.708 --> 00:02:26.308
+Encryption matters.
+
+32
+00:02:26.758 --> 00:02:31.758
+But privacy is also about what a
+service chooses not to collect.
+
+33
+00:02:32.208 --> 00:02:37.458
+Locker has no trackers, no behavioral
+analytics and no individual sharing histories.
+
+34
+00:02:38.908 --> 00:02:42.096
+Billing is handled separately
+from the application.
+
+35
+00:02:42.546 --> 00:02:47.546
+And if you want additional network privacy,
+Locker supports Tor onion services.
+
+36
+00:02:48.996 --> 00:02:53.996
+You should not have to surrender your
+identity to share something privately.
+
+37
+00:02:54.446 --> 00:02:56.046
+PrivacySafe Locker.
+
+38
+00:02:56.496 --> 00:02:58.096
+Share without worry.

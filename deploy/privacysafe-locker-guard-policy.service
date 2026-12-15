@@ -1,0 +1,11 @@
+[Unit]
+Description=PrivacySafe Locker: reload nginx with the administrator blocks in force
+Documentation=file:///opt/privacysafe-locker/docs/ABUSE_PROTECTION.md
+StartLimitIntervalSec=10
+StartLimitBurst=20
+[Service]
+Type=oneshot
+# Only nginx reads admin.geo and admin.map (Apache's helper reads admin.json by itself). The script
+# tests the configuration first and records what nginx accepted (abuse-status shows it).
+ExecStart=/bin/sh __PREFIX__/deploy/abuse-policy-reload.sh
+StandardOutput=null

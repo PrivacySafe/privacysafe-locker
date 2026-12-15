@@ -1,0 +1,9 @@
+[Unit]
+Description=PrivacySafe Locker: reload the web server when the administrator blocks change
+Documentation=file:///opt/privacysafe-locker/docs/ABUSE_PROTECTION.md
+[Path]
+PathChanged=/run/privacysafe-locker-guard-policy/admin.geo
+PathChanged=/run/privacysafe-locker-guard-policy/admin.map
+Unit=privacysafe-locker-guard-policy.service
+[Install]
+WantedBy=multi-user.target

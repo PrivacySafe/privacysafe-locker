@@ -1,0 +1,14 @@
+# Optional Tor hidden service. Install Tor separately; restrict access to control/data directories.
+HiddenServiceDir /var/lib/tor/locker_service/
+HiddenServiceVersion 3
+HiddenServicePort 80 127.0.0.1:__TOR_PORT__
+# A separate loopback-only reverse-proxy listener on __TOR_PORT__ must forward to Node 8080.
+# Tor v3 proof-of-work is dynamic and only raises client effort under load.
+HiddenServicePoWDefensesEnabled 1
+HiddenServicePoWQueueRate __TOR_POW_QUEUE_RATE__
+HiddenServicePoWQueueBurst __TOR_POW_QUEUE_BURST__
+HiddenServiceEnableIntroDoSDefense 1
+HiddenServiceEnableIntroDoSRatePerSec __TOR_INTRO_RATE__
+HiddenServiceEnableIntroDoSBurstPerSec __TOR_INTRO_BURST__
+HiddenServiceMaxStreams __TOR_MAX_STREAMS__
+HiddenServiceMaxStreamsCloseCircuit 1

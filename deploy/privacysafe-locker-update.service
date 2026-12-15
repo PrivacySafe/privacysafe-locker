@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Ivy Cyber LLC
+# SPDX-License-Identifier: AGPL-3.0-or-later
+[Unit]
+Description=PrivacySafe Locker: newest verified Node.js runtime and current upstream signing keys
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/privacysafe-locker-update

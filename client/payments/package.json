@@ -1,0 +1,22 @@
+{
+  "name": "privacysafe-locker-payments",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "description": "Crypto & Payments for contact cards: asset registry, local validation, payment links, amounts and x402 descriptions. Built into client/js/payments-bundle.mjs.",
+  "scripts": {
+    "test": "node --test *.test.mjs",
+    "build": "node build.mjs",
+    "verify:qr": "node qr-verify.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "1.5.0",
+    "@noble/hashes": "1.4.0",
+    "@scure/base": "1.1.9"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "jsqr": "1.4.0"
+  }
+}

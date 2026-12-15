@@ -1,0 +1,103 @@
+{
+ "_comment": "PrivacySafe recommended service plans (defaults, not requirements). Read by server/service-plans.js and the installer. Sizes in bytes (binary), durations in seconds.",
+ "plans": {
+  "free": {
+   "name": "Free",
+   "uploads": 6,
+   "upload_allowance_bytes": 157286400,
+   "allowance_period_seconds": 86400,
+   "max_upload_bytes": 26214400,
+   "default_retention_seconds": 86400,
+   "max_retention_seconds": 259200,
+   "concurrent_uploads": 1,
+   "default_views": "unlimited",
+   "max_views": 9999,
+   "unlimited_views": true,
+   "purchase_url": "",
+   "price": ""
+  },
+  "starter": {
+   "name": "Starter",
+   "uploads": 24,
+   "upload_allowance_bytes": 1073741824,
+   "allowance_period_seconds": 86400,
+   "max_upload_bytes": 104857600,
+   "default_retention_seconds": 86400,
+   "max_retention_seconds": 604800,
+   "concurrent_uploads": 1,
+   "default_views": "unlimited",
+   "max_views": 9999,
+   "unlimited_views": true,
+   "purchase_url": "",
+   "price": ""
+  },
+  "plus": {
+   "name": "Plus",
+   "uploads": 64,
+   "upload_allowance_bytes": 4294967296,
+   "allowance_period_seconds": 86400,
+   "max_upload_bytes": 104857600,
+   "default_retention_seconds": 86400,
+   "max_retention_seconds": 1209600,
+   "concurrent_uploads": 2,
+   "default_views": "unlimited",
+   "max_views": 9999,
+   "unlimited_views": true,
+   "purchase_url": "",
+   "price": ""
+  },
+  "max": {
+   "name": "Max",
+   "uploads": 128,
+   "upload_allowance_bytes": 10737418240,
+   "allowance_period_seconds": 86400,
+   "max_upload_bytes": 104857600,
+   "default_retention_seconds": 86400,
+   "max_retention_seconds": 1814400,
+   "concurrent_uploads": 3,
+   "default_views": "unlimited",
+   "max_views": 9999,
+   "unlimited_views": true,
+   "purchase_url": "",
+   "price": ""
+  },
+  "pro": {
+   "name": "Pro",
+   "uploads": "unlimited",
+   "upload_allowance_bytes": 53687091200,
+   "allowance_period_seconds": 86400,
+   "max_upload_bytes": 104857600,
+   "default_retention_seconds": 86400,
+   "max_retention_seconds": 2592000,
+   "concurrent_uploads": 4,
+   "default_views": "unlimited",
+   "max_views": 9999,
+   "unlimited_views": true,
+   "purchase_url": "",
+   "price": ""
+  }
+ },
+ "free_abuse": {
+  "uploads": 12,
+  "period_seconds": 86400,
+  "bytes": 314572800,
+  "block_seconds": 86400,
+  "exempt": []
+ },
+ "availability": {
+  "test": {
+   "free": "available",
+   "starter": "coming_soon",
+   "plus": "coming_soon",
+   "max": "coming_soon",
+   "pro": "coming_soon"
+  },
+  "production": {
+   "free": "disabled",
+   "starter": "available",
+   "plus": "available",
+   "max": "available",
+   "pro": "available"
+  }
+ }
+}

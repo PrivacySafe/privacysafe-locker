@@ -1,0 +1,20 @@
+PrivacySafe Locker
+Video 1: Your Files. Your Keys. Your Privacy.
+How PrivacySafe Locker protects what you share.
+
+Transcript of the narration, with the text shown on screen in brackets.
+
+The problem with ordinary sharing
+Every day, we share information that was never meant for the whole world. Personal documents. Private photographs. Financial information. Confidential messages. But when you upload something to an ordinary online service, you may be giving that service access to a readable copy. PrivacySafe Locker takes a different approach. Your information is encrypted before it leaves your device. [On screen: Encrypted on your device.]
+
+Zero knowledge
+Locker generates a new encryption secret on your device. Your information is encrypted there, too. The server receives encrypted data, but not the key needed to read it. When your recipient opens the Locker, their device decrypts the information. This is zero-knowledge encrypted sharing. The people running the service do not have the keys to your files. [On screen: Your keys. Your information.]
+
+Demonstration
+Creating a Locker is simple. Choose a file or write a memo. Decide when it should expire. You can limit how many times it can be opened, add a passphrase or send the encryption key separately. Then share your link. Your recipient does not need to create an account.
+
+Quantum resistance
+What about the next generation of computing? Future quantum computers could threaten many of the encryption technologies we rely on today. Locker takes a different approach to protecting your stored files. It uses AES-256 encryption and fresh, randomly generated secrets. The keys protecting your files do not depend on the public-key exchanges threatened by quantum computers. That is why Locker is designed to be quantum-resistant. [On screen: Quantum-resistant content encryption.]
+
+Nothing lasts forever
+Your Locker is temporary. When it expires, its encrypted content is deleted from the server. You can even create a Locker that opens only once. You decide what to share, who receives it and how long it remains available. PrivacySafe Locker. Share without worry. [On screen: PrivacySafe Locker] [On screen: Share without worry.] [On screen: privacysafe.app]

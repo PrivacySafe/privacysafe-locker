@@ -1,0 +1,26 @@
+PrivacySafe Locker
+Video 3: Private by Design, Everywhere
+Private payments, local sharing and everyday privacy tools.
+
+Transcript of the narration, with the text shown on screen in brackets.
+
+More than file sharing
+Privacy is not just about documents. It is also about your contacts, your cryptocurrency addresses, your photographs and the tools you use every day. PrivacySafe Locker brings these together in an application designed to keep sensitive information on your device.
+
+Private cryptocurrency address sharing
+Sharing a cryptocurrency address can reveal more than you intended. It can connect a public blockchain address to your identity or contact information. With Locker, you can share receiving addresses inside an encrypted contact card. Include Bitcoin, Lightning, Ethereum, Solana, Monero, Zcash or supported stablecoins. You can include payment amounts, notes and QR codes. Your recipient opens the encrypted card and chooses how to pay. [On screen: Share wallet addresses privately.]
+
+Market prices without surveillance
+Cryptocurrency prices are useful. But checking a price should not tell an external service what you are doing. Locker retrieves public market prices in shared batches. The same public information is retrieved on a regular schedule, independently of your activity. When you calculate a payment amount, the calculation happens on your device. Your receiving addresses, payment amounts and individual cryptocurrency selections are not sent to CoinGecko. Your device does not need to contact CoinGecko to retrieve those prices. [On screen: Public prices. Private calculations.] [On screen: Data by CoinGecko API · Retrieved privately in batches]
+
+Payments remain under your control
+Locker does not hold your cryptocurrency. It does not sign or execute transactions. You review payment information and complete the payment in your own wallet. Always verify the receiving address, network and amount before approving a transaction. Your wallet remains under your control.
+
+Share locally
+Sometimes the person you want to share with is standing right next to you. Locker can help you share directly between nearby devices without sending your files through the wider Internet. Pair the devices using camera codes. Compare the emojis on both screens. Then accept and save the encrypted transfer. For smaller messages and files, you can even transfer encrypted information from one screen directly to another device's camera.
+
+Everyday privacy tools
+Locker also includes tools that work directly on your device. Generate passwords and passphrases. Create verification codes. Check the integrity of files. Remove supported hidden photograph details. Modify your voice. Hide sensitive information from people looking at your screen. You can use these tools without sending the information they process to another service.
+
+Software you can inspect
+PrivacySafe Locker is 100% Free/Libre and Open Source Software. You can study its source code and run your own Locker. Our browser extension also includes its own installed encryption code. Whether you are sharing a private document, a wallet address or a personal message, the principle remains the same. Keep your information under your control. PrivacySafe Locker. Share without worry. [On screen: 100% Free/Libre and Open Source Software (FLOSS)] [On screen: PrivacySafe Locker] [On screen: Share without worry.] [On screen: privacysafe.app]

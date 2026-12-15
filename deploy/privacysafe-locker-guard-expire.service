@@ -1,0 +1,38 @@
+[Unit]
+Description=PrivacySafe Locker: end timed administrator blocks even while the guard is stopped
+Documentation=file:///opt/privacysafe-locker/docs/ABUSE_PROTECTION.md
+[Service]
+Type=oneshot
+# Does nothing while the guard runs (the guard ends timed rules itself). Otherwise it removes ended
+# ranges from the web server's policy files and ended rules from the saved rule files. No privileges.
+User=locker-guard
+Group=locker-guard-events
+ExecStart=__NODE__ __PREFIX__/server/abuse/policy-expire.js /etc/privacysafe-locker/abuse.conf
+StandardOutput=null
+UMask=0077
+ReadWritePaths=-/run/privacysafe-locker-guard-policy -/var/lib/privacysafe-locker-guard
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=yes
+PrivateNetwork=no
+ProtectSystem=strict
+ProtectHome=yes
+IPAddressDeny=any
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryMax=256M
+SystemCallArchitectures=native
+SystemCallFilter=@system-service

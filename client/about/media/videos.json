@@ -1,0 +1,145 @@
+{
+ "videos": [
+  {
+   "id": "video-sharing",
+   "title": "Share without worry",
+   "description": "Create an encrypted Locker, share a short link, and open it on another device.",
+   "file": "PrivacySafe-Locker-demo-sharing.mp4",
+   "poster": "PrivacySafe-Locker-demo-sharing.jpg",
+   "captions": "PrivacySafe-Locker-demo-sharing.vtt",
+   "width": 1920,
+   "height": 1080,
+   "duration": 55.17,
+   "bytes": 1070361,
+   "date": "2026-12-15",
+   "transcript": [
+    [
+     "Share without worry.",
+     "Encrypted on your device."
+    ],
+    [
+     "Write a memo, or choose a file",
+     "No accounts. No sign-up."
+    ],
+    [
+     "Lock it",
+     "Choose when it expires and how many times it opens."
+    ],
+    [
+     "One short link",
+     "Your decryption keys stay with you."
+    ],
+    [
+     "Share the link",
+     "Link fragments aren’t sent in browser requests."
+    ],
+    [
+     "Your recipient opens it",
+     "Decrypted on their device. No app to install."
+    ],
+    [
+     "Then it’s gone",
+     "When it expires or runs out of opens, it’s deleted."
+    ]
+   ]
+  },
+  {
+   "id": "video-contacts",
+   "title": "Share contacts and payment information",
+   "description": "Share contact cards, cryptocurrency addresses, and payment details privately.",
+   "file": "PrivacySafe-Locker-demo-contact-cards-and-payments.mp4",
+   "poster": "PrivacySafe-Locker-demo-contact-cards-and-payments.jpg",
+   "captions": "PrivacySafe-Locker-demo-contact-cards-and-payments.vtt",
+   "width": 1080,
+   "height": 1920,
+   "duration": 65.3,
+   "bytes": 2957333,
+   "date": "2026-12-15",
+   "transcript": [
+    [
+     "Contact cards",
+     "Share how to reach you, encrypted end to end."
+    ],
+    [
+     "Crypto & Payments",
+     "Format checked locally. Encrypted with your card."
+    ],
+    [
+     "Lock it and share",
+     "Like everything in Locker, it expires on its own."
+    ],
+    [
+     "They open your card",
+     "And can save it to their contacts."
+    ],
+    [
+     "Open payment details",
+     "Scan with your wallet. Locker never sends funds."
+    ]
+   ]
+  },
+  {
+   "id": "video-installer",
+   "title": "Host your own Locker",
+   "description": "Install and configure PrivacySafe Locker on your own GNU/Linux server.",
+   "file": "PrivacySafe-Locker-demo-guided-installer.mp4",
+   "poster": "PrivacySafe-Locker-demo-guided-installer.jpg",
+   "captions": "PrivacySafe-Locker-demo-guided-installer.vtt",
+   "width": 1920,
+   "height": 1080,
+   "duration": 133.7,
+   "bytes": 3024564,
+   "date": "2026-12-15",
+   "transcript": [
+    [
+     "Run your own PrivacySafe Locker",
+     "One command. Guided setup. Automatic checks."
+    ],
+    [
+     "1. Deployment",
+     "TEST is free to use. PRODUCTION is access-controlled. An optional signup page for TEST."
+    ],
+    [
+     "2. Service plans",
+     "Recommended plans, or every name and limit your own."
+    ],
+    [
+     "3. Website address",
+     "DNS checks, and an optional short domain of your own for links."
+    ],
+    [
+     "4. HTTPS and 5. Tor access",
+     "A Let’s Encrypt certificate, and an onion address for Tor Browser."
+    ],
+    [
+     "6. Public contact information",
+     "Shown on your site. All optional."
+    ],
+    [
+     "7. Abuse protection",
+     "No IP histories. Automatic blocks expire."
+    ],
+    [
+     "8. Security updates",
+     "Daily security updates. Reboots only if you choose them."
+    ],
+    [
+     "Checked before anything changes",
+     "DNS and server checks, then a review of every change."
+    ],
+    [
+     "9. Review and install",
+     "Nothing is installed until you say so."
+    ],
+    [
+     "Installs everything, then checks it",
+     "HTTPS, short links, privacy settings, Tor and abuse protection, one by one."
+    ],
+    [
+     "Guided setup. Verified installation.",
+     "Your own Locker, on your own server. Share without worry."
+    ]
+   ]
+  }
+ ]
+}

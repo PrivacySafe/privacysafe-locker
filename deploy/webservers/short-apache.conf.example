@@ -1,0 +1,41 @@
+# Optional operator-owned second hostname; same Node server, never a third-party shortener.
+<VirtualHost *:80>
+ ServerName example.net
+ ServerAlias www.example.net
+    # Privacy: no access log. Request paths include Locker and short-link codes.
+    CustomLog /dev/null common
+ Redirect permanent / https://example.net/
+</VirtualHost>
+<VirtualHost *:443>
+ ServerName example.net
+ ServerAlias www.example.net
+    # Privacy: no access log. Request paths include Locker and short-link codes.
+    CustomLog /dev/null common
+ SSLEngine On
+ SSLCertificateFile /etc/letsencrypt/live/example.net/fullchain.pem
+ SSLCertificateKeyFile /etc/letsencrypt/live/example.net/privkey.pem
+ # TLS 1.3 only: short links lead to the main site, which is TLS 1.3 only, so older versions add nothing.
+ SSLProtocol -all +TLSv1.3
+ # Key exchange: post-quantum hybrids first (OpenSSL 3.5+), never P-256.
+ SSLOpenSSLConfCmd Groups secp384r1
+ ProxyRequests Off
+ ProxyPreserveHost On
+ Header always set Strict-Transport-Security "max-age=31536000"
+ Header always set X-Content-Type-Options "nosniff"
+ Header always set Referrer-Policy "no-referrer"
+ Header always set Cache-Control "no-store"
+ Header always set X-Frame-Options "DENY"
+ Header always set Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+ ProxyPass /robots.txt http://127.0.0.1:8080/robots.txt
+ ProxyPassMatch ^(/s/[A-Za-z0-9_-]{16})$ http://127.0.0.1:8080$1
+ ProxyPassReverse / http://127.0.0.1:8080/
+ <Location "/">
+   Require all granted
+ </Location>
+ RewriteEngine On
+ # A compact link (https://SHORT/#SECRET) asks only for "/": send it to the Locker. The
+ # browser keeps the fragment across the redirect, so the secret never reaches any server.
+ RewriteRule ^/$ https://locker.example.org/ [R=301,L,QSD]
+ RewriteCond %{REQUEST_URI} !^/(robots\.txt|s/[A-Za-z0-9_-]{16})$
+ RewriteRule ^ - [R=404,L]
+</VirtualHost>

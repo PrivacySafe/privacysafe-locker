@@ -1,0 +1,290 @@
+# Generated AI-agent map (http context); same bundled list as Node.
+map $http_user_agent $locker_short_ai_name {
+    default 0;
+    "~*(?:^|[^a-z0-9_])AddSearchBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])AgentDataBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])AgentTimes(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])AGI Agent(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])AI2Bot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])AI2Bot-DeepResearchEval(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Ai2Bot-Dolma(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])aiHitBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])AIWebIndex(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])amazon-kendra(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])amazon-QBusiness(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Amazonbot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])AmazonBuyForMe(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Amzn-SearchBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Amzn-User(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Andibot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Anomura(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])anthropic-ai(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ApifyBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ApifyWebsiteContentCrawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Applebot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Applebot-Extended(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Aranet-SearchBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])atlassian-bot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Awario(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])AzureAI-SearchBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])bedrockbot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])bigsur\\.ai(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])BixelBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Bravebot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Brightbot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Brightbot 1\\.0(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])BuddyBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Bytespider(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])CartAI Agentic Commerce(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])CCBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Channel3Bot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ChatGLM-Spider(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ChatGPT Agent(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ChatGPT-User(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Claude-Agent(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Claude-Code(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Claude-SearchBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Claude-User(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Claude-Web(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ClaudeBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])CledaraBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Cloudflare-AutoRAG(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])CloudflareBrowserRenderingCrawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])CloudVertexBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Code(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Codex(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])cohere-ai(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])cohere-training-data-crawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Cotoyogi(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])CragCrawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Crawl4AI(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Crawlspace(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Cursor(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Datenbank Crawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])DeepSeekBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Devin(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Diffbot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Diffbot-User(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Dot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])DoubaoBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])DuckAssistBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Echobot Bot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])EchoboxBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ElevenlabsBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ElevenlabsCrawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ERNIEBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ExaBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ExaSearchBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ExaUser(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])FacebookBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])facebookexternalhit(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Factset_spyderbot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])FirecrawlAgent(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])FriendlyCrawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])GeistHaus-PageFetcher(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Gemini-Deep-Research(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])GeneralRetrievalBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Google-Agent(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Google-CloudVertexBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Google-Extended(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Google-Firebase(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Google-Gemini-CLI(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Google-GeminiNotebook(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Google-NotebookLM(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])GoogleAgent-Mariner(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])GoogleAgent-URLContext(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])GoogleOther(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])GoogleOther-Image(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])GoogleOther-Video(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])GPTBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Grok Bot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])GrokAppAndroid(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])GrokBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Haiku-SearchBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])HarkBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])HatchFeed(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])HenkBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Hunyuan(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])iAskBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])iaskspider(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])iaskspider/2\\.0(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ICC-Crawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ImagesiftBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])imageSpider(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])img2dataset(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Instinct(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ISSCyberRiskCrawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])kagi-fetcher(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Kangaroo Bot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])KeenableBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Kimi-Agent(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Kimi-SearchBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Kimi-User(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])KimiBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])KlaviyoAIBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])KunatoCrawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])laion-huggingface-processor(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])LAIONDownloader(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])LCC(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Lightpanda(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Liner-User(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])LinerBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Linguee Bot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])LinkupBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Manus-User(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])meta-externalagent(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Meta-ExternalAgent(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])meta-externalfetcher(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Meta-ExternalFetcher(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])meta-webindexer(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])MiniMaxAgent(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])MistralAI-Index(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])MistralAI-Training(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])MistralAI-User(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])MistralAI-User/1\\.0(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])MoonshotBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Mozilla-Tabstack(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Muse(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])MyCentralAIScraperBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])NagetBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])nbot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])netEstate Imprint Crawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])newsai(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])NotebookLM(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])NovaAct(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])OAI-AdsBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])OAI-SearchBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])omgili(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])omgilibot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])OpenAI(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])opencode(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Operator(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])PanguBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Panscient(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])panscient\\.com(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Payhawk Invoice Fetching Agent(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Perplexity-User(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])PerplexityBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])PetalBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])PhindBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Poggio-Citations(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Poseidon Research Crawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])qodercli(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])QualifiedBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Querit-SearchBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])QueritBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])QuillBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])quillbot\\.com(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])QwenBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Reflectionbot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])SBIntuitionsBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Scrapy(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ScryBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])SemrushBot-OCOB(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])SemrushBot-SWA(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Shap-User(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ShapBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Sidetrade indexer bot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Spider(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])TavilyBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Terra Cotta(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])TerraCotta(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Thinkbot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])TikTokSpider(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Timpibot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])TongyiBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Trae(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])TwinAgent(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])UseAI(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])VelenPublicWebCrawler(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])WARDBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])Webzio-Extended(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])webzio-extended(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])wpbot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])WRTNBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])xAI-Grok(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])YaK(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])YandexAdditional(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])YandexAdditionalBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])YiBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])YiyanBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])YouBot(?:$|[^a-z0-9_])" 1;
+    "~*(?:^|[^a-z0-9_])ZanistaBot(?:$|[^a-z0-9_])" 1;
+}
+map "$locker_short_ai_name:$uri" $locker_short_ai_block {
+    default 0;
+    ~^1:/robots[.]txt$ 0;
+    ~^1: 1;
+}
+map $locker_short_ai_block $locker_short_ai_cache {
+    default "";
+    1 "no-store";
+}
+# Optional operator-owned second hostname; same Node server, never a third-party shortener.
+server {
+    if ($locker_admin_block) { return 403; }
+    if ($locker_short_ai_block) { return 403; }
+    add_header X-Robots-Tag "noindex, nofollow, noarchive, nocache, nosnippet, noimageindex, noai, noimageai" always;
+    add_header Cache-Control $locker_short_ai_cache always;
+
+  listen 80; listen [::]:80; server_name example.net www.example.net;
+  access_log off;
+    error_log /dev/null crit;
+    # Minimize proxy disk retention; do not inherit caching or buffering.
+    proxy_request_buffering off;
+    proxy_http_version 1.1;
+    proxy_buffering off;
+    proxy_max_temp_file_size 0;
+    proxy_cache off;
+  return 301 https://example.net$request_uri;
+}
+server {
+    if ($locker_admin_block) { return 403; }
+    if ($locker_short_ai_block) { return 403; }
+    add_header X-Robots-Tag "noindex, nofollow, noarchive, nocache, nosnippet, noimageindex, noai, noimageai" always;
+
+  listen 443 ssl; listen [::]:443 ssl; server_name example.net www.example.net;
+    # Privacy: no access log. Request paths include Locker and short-link codes.
+    access_log off;
+    error_log /dev/null crit;
+    # Minimize proxy disk retention; do not inherit caching or buffering.
+    proxy_request_buffering off;
+    proxy_http_version 1.1;
+    proxy_buffering off;
+    proxy_max_temp_file_size 0;
+    proxy_cache off;
+  ssl_certificate /etc/letsencrypt/live/example.net/fullchain.pem; ssl_certificate_key /etc/letsencrypt/live/example.net/privkey.pem;
+  ssl_protocols TLSv1.3;   # TLS 1.3 only: short links lead to the main site, which is TLS 1.3 only, so older versions add nothing
+    # Key exchange set by the installer: post-quantum hybrids first on OpenSSL 3.5+, P-384 only otherwise; never P-256 or plain X25519.
+    ssl_ecdh_curve secp384r1;
+    ssl_early_data off;
+    ssl_session_tickets off;
+  server_tokens off;
+  add_header Strict-Transport-Security "max-age=31536000" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header Referrer-Policy "no-referrer" always;
+  add_header Cache-Control "no-store" always;
+  add_header X-Frame-Options "DENY" always;
+  proxy_hide_header Cross-Origin-Opener-Policy;
+    proxy_hide_header Cross-Origin-Resource-Policy;
+    proxy_hide_header Origin-Agent-Cluster;
+    proxy_hide_header Permissions-Policy;
+    proxy_hide_header X-Robots-Tag;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
+    add_header Origin-Agent-Cluster "?1" always;
+    add_header Permissions-Policy "camera=(self), microphone=(self), clipboard-read=(self), clipboard-write=(self), web-share=(self), fullscreen=(self), autoplay=(self), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), accelerometer=(), gyroscope=(), magnetometer=(), ambient-light-sensor=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), idle-detection=(), local-fonts=(), encrypted-media=(), publickey-credentials-create=(), publickey-credentials-get=(), otp-credentials=(), window-management=(), browsing-topics=(), attribution-reporting=(), join-ad-interest-group=(), run-ad-auction=(), private-state-token-issuance=(), private-state-token-redemption=(), interest-cohort=(), language-model=(), summarizer=(), writer=(), rewriter=(), proofreader=(), translator=(), language-detector=()" always;
+    add_header X-DNS-Prefetch-Control "off" always;
+    add_header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'none'" always;
+  location ~ "^/s/[A-Za-z0-9_-]{16}$" {
+    proxy_pass http://locker_edge_app;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-For $remote_addr;
+  }
+  location = /robots.txt { proxy_pass http://locker_edge_app; }
+  # A compact link (https://SHORT/#SECRET) asks only for "/": send it to the Locker. The
+  # browser keeps the fragment across the redirect, so the secret never reaches any server.
+  location = / { return 301 https://locker.example.org/; }
+  location / { return 404; }
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=PrivacySafe Locker: refresh the ASN routing dataset (only if asn_update_url is set)
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/privacysafe-locker-admin asn-dataset update
+StandardOutput=null
+StandardError=null

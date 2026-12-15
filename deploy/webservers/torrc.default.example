@@ -1,0 +1,5 @@
+# Optional Tor hidden service. Install Tor separately; restrict access to control/data directories.
+HiddenServiceDir /var/lib/tor/locker_service/
+HiddenServiceVersion 3
+HiddenServicePort 80 127.0.0.1:9080
+# A separate loopback-only reverse-proxy listener on 9080 must forward to Node 8080.

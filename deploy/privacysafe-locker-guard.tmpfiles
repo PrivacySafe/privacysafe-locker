@@ -1,0 +1,10 @@
+# PrivacySafe Locker abuse protection: memory-backed folder for the administrator rules in force,
+# compiled for the web server (admin.geo and admin.map for nginx, admin.json for Apache and the
+# expiry timer), and timed rules not saved to disk. Created at every boot, before nginx starts, so
+# nginx's includes always exist.
+d /run/privacysafe-locker-guard-policy 0750 locker-guard locker-guard-events -
+f /run/privacysafe-locker-guard-policy/admin.geo 0640 locker-guard locker-guard-events -
+f /run/privacysafe-locker-guard-policy/admin.map 0640 locker-guard locker-guard-events -
+f /run/privacysafe-locker-guard-policy/admin.json 0640 locker-guard locker-guard-events - {"v":2,"generation":null,"ranges":[]}
+# Root-owned: what nginx accepted when it was last reloaded (one line, overwritten each time).
+d /run/privacysafe-locker-policy-state 0755 root root -

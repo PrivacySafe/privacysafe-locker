@@ -1,0 +1,108 @@
+PrivacySafe Locker
+https://privacysafe.locker
+
+Copyright (C) 2024-2026 Ivy Cyber LLC
+Publisher: Ivy Cyber (https://ivycyber.com)
+Contact:   support@ivycyber.com
+
+PrivacySafe Locker as a whole is free software: you can redistribute it and/or
+modify it under the terms of the GNU Affero General Public License as published
+by the Free Software Foundation, either version 3 of the License, or (at your
+option) any later version (LICENSE, COPYING, LICENSES/AGPL-3.0-or-later.txt).
+
+If you run a modified version on a server, the AGPL requires you to offer your
+users the corresponding source. Source: https://github.com/PrivacySafe/privacysafe-locker
+
+Each file states its own licence (SPDX header or REUSE.toml). Third-party
+components keep their original notices and licences, listed below and in
+THIRD_PARTY_SOFTWARE.md. Licensing decisions and evidence: LICENSE_VERIFICATION.md.
+
+Up1
+---
+PrivacySafe Locker is based on Up1, https://github.com/Upload/Up1. Files from Up1
+that are unchanged remain under the MIT licence alone; files PrivacySafe changed
+are under "MIT AND AGPL-3.0-or-later". Up1's licence notice, verbatim
+(also LICENSE-Up1.txt):
+
+  Copyright (c) 2015 Andre Drapeau
+  Copyright (c) 2015 Keith Morrow
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  THE SOFTWARE.
+
+Third-party components
+----------------------
+Zepto 1.1.6 (client/deps/zepto.min.js, client/js/zepto-1.1.6.js)
+  Copyright 2010-2014 Thomas Fuchs. MIT (LICENSES/MIT.txt). https://zeptojs.com
+
+QR code generator (inside client/js/qr-local.js)
+  Copyright (c) 2009 Kazuhiko Arase. MIT (LICENSES/MIT.txt).
+  As vendored in qrcode-terminal 0.12.0, https://github.com/gtanner/qrcode-terminal
+
+Stack Sans Text (client/fonts/StackSansText.woff2)
+  Copyright 2025 The Stack Sans Project Authors.
+  SIL Open Font License 1.1 (client/fonts/OFL.txt, LICENSES/OFL-1.1.txt).
+  https://github.com/DylanYoungKoto/Stack-Sans
+
+PrivacySafe Positive Mnemonic Wordlist, psafe-mnemonic-en-v1
+(client/wordlists/psafe-mnemonic-en-v1.txt, client/js/wordlist-psafe-en-v1.js)
+  Dedicated to the public domain under CC0 1.0 (LICENSES/CC0-1.0.txt).
+  https://github.com/PrivacySafe/privacysafe-mnemonic-wordlist
+  SHA-256 f8d21e3e1fb220c139e2c5f91d45f60ba454dc2db49c42b490644105a1f70b83.
+  Not the standard BIP-39 English wordlist.
+
+The secret generator (client/js/secrets.js, generate.js) is new code inspired by
+PrivacySafe Bot (https://privacysafe.bot, MIT, Copyright (c) 2019 Joel Bartlett);
+no Bot code is included.
+
+Server dependencies installed by npm (express, busboy and their dependencies)
+  Under their own licences, recorded in server/package-lock.json; none are
+  shipped in this repository.
+
+Trademarks
+----------
+PrivacySafe(R) is a registered trademark. PrivacySafe Foundation(TM)
+and Ivy Cyber(TM) are pending trademarks. See TRADEMARKS.md. The software licences
+do not grant permission to use these names or logos.
+
+PrivacySafe Locker logo (branding/, client/img/privacysafe-locker-*.svg)
+  The PRIVACYSAFE letters are the original PrivacySafe vector wordmark. The LOCKER
+  lettering is outlined from Stack Sans Text Bold, Copyright 2025 The Stack Sans Project
+  Authors, SIL Open Font License 1.1 (LICENSES/OFL-1.1.txt). PrivacySafe(R) is a registered
+  trademark of Ivy Cyber LLC; the software licence grants no trademark rights.
+
+Inter (client/fonts/Inter-*.woff2, extension/fonts/Inter-*.woff2)
+  Copyright 2016-2023 The Inter Project Authors. SIL Open Font License 1.1
+  (LICENSES/OFL-1.1.txt). Subset to Latin, Greek, Cyrillic and Vietnamese; used only
+  for letters Stack Sans Text lacks. https://rsms.me/inter/
+
+Contributor Covenant 3.0 (CODE_OF_CONDUCT.md, adapted)
+  Organization for Ethical Source
+  https://www.contributor-covenant.org/version/3/0/code_of_conduct/
+  CC BY-SA 4.0 (LICENSES/CC-BY-SA-4.0.txt)
+
+Experimental Privacy Pass public test-vector data: RFC 9578 Appendix A.2,
+Copyright (c) 2024 IETF Trust and the persons identified as the document authors.
+See LICENSES/BSD-3-Clause.txt. The upstream TypeScript source is bundled; its transitive packages are not.
+
+Privacy Pass offline development references
+-------------------------------------------
+privacypass-ts 0.9.0, Copyright (c) 2023 Cloudflare, Inc., Apache-2.0.
+Original notices and source are under server/privacy-pass-lab/vendor/.
+The library is not a hosted service or CDN.
+The optional browser bundle is not distributed in this revision.

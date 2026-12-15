@@ -1,0 +1,89 @@
+{
+  "delete_key": "REPLACE_WITH_OUTPUT_OF_openssl_rand_-hex_32",
+  "maximum_file_size": 109057704,
+  "maximum_plaintext_file_size": 105906176,
+  "display_file_size": {
+    "value": 100,
+    "unit": "MB"
+  },
+  "lifecycle": {
+    "retention_seconds": 86400,
+    "max_retention_seconds": 1209600,
+    "timezone": "America/New_York",
+    "cleanup_interval_seconds": 60
+  },
+  "ddos": {
+    "max_active_uploads": 4,
+    "max_active_uploads_per_account": 2,
+    "max_active_downloads": 32,
+    "min_free_bytes": 536870912,
+    "header_timeout_seconds": 15,
+    "request_timeout_seconds": 1800,
+    "socket_idle_timeout_seconds": 120,
+    "min_upload_bytes_per_second": 131072,
+    "max_upload_seconds": 21600
+  },
+  "upload_rate_limit": {
+    "enabled": true,
+    "max_requests": 30,
+    "window_seconds": 60
+  },
+  "path": {
+    "store": "../locker-store",
+    "client": "../client",
+    "temp": "../locker-temporary",
+    "reservations": "../locker-reservations",
+    "short_links": "../locker-short-links"
+  },
+  "http": {
+    "enabled": true,
+    "listen": "127.0.0.1:8080"
+  },
+  "https": {
+    "enabled": false,
+    "listen": ":443",
+    "cert": "/etc/letsencrypt/live/example.com/fullchain.pem",
+    "key": "/etc/letsencrypt/live/example.com/privkey.pem"
+  },
+  "access": {
+    "enabled": true,
+    "secret": "REPLACE_WITH_OUTPUT_OF_openssl_rand_-hex_32",
+    "accounts_dir": "/var/lib/privacysafe-locker/accounts",
+    "support_email": "",
+    "policy": {
+      "upload_token_minutes": 30
+    }
+  },
+  "public_origin": "https://locker.example.org",
+  "onion_service": {
+    "hostname": ""
+  },
+  "short_links": {
+    "enabled": false,
+    "domain": "locker.example.org"
+  },
+  "provisioning": {
+    "enabled": false,
+    "token_sha256": ""
+  },
+  "plans": {
+    "enabled": false,
+    "shop": "https://ivycyber.com/shop"
+  },
+  "nearby": {
+    "enabled": true
+  },
+  "links": {
+    "privacy": "",
+    "terms": "",
+    "security": "",
+    "abuse": ""
+  },
+  "about": {
+    "enabled": true,
+    "privacysafe": false
+  },
+  "steganography": {
+    "enabled": false
+  }
+}

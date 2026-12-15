@@ -1,0 +1,20 @@
+PrivacySafe Locker
+Video 2: Privacy Without a Personal Profile
+Why Locker does not need to know who you are.
+
+Transcript of the narration, with the text shown on screen in brackets.
+
+Privacy starts with collecting less
+What if an online service did not need to know who you were? No personal profile. No email-based sign-in. No phone number. No permanent record of everything you share. PrivacySafe Locker is built around a simple idea. Information we never collect cannot be stolen from our records. [On screen: No conventional user accounts.]
+
+A different kind of access
+To open a Locker someone sends you, you do not need an account at all. If you have access to create Lockers, you use an access code and a selection of words or emojis. These are your Access Words or Access Emojis. They establish your permission to use the service. They do not unlock your files. That is an important difference. Your access and your information remain separate.
+
+Anonymous upload authorization
+When you create a Locker, the service needs to establish that you are allowed to upload. But it does not need your access credentials to accompany the file. Locker separates these two functions. One service authorizes your access and provides an anonymous upload token. Another service accepts the token and stores your encrypted file. The token does not identify your access. This means Locker does not need to maintain a stored record of which files belong to which access credentials. [On screen: Anonymous uploads. Separate services.]
+
+Disposable access
+You should not be permanently tied to a set of access credentials. Locker gives you a revocation code. If your access is compromised, you can permanently revoke it. Your previously shared files are still protected by their own independent encryption keys. You can request new access without carrying forward an old sharing history. [On screen: Disposable access. Independent encryption.]
+
+Privacy beyond encryption
+Encryption matters. But privacy is also about what a service chooses not to collect. Locker has no trackers, no behavioral analytics and no individual sharing histories. Billing is handled separately from the application. And if you want additional network privacy, Locker supports Tor onion services. You should not have to surrender your identity to share something privately. PrivacySafe Locker. Share without worry. [On screen: Privacy is not a premium feature.] [On screen: PrivacySafe Locker] [On screen: privacysafe.app]

@@ -1,0 +1,8 @@
+[Unit]
+Description=PrivacySafe Locker: end timed administrator blocks even while the guard is stopped
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=30s
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

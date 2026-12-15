@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Ivy Cyber LLC -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">PrivacySafe Locker Pro tier</title>
+  <desc id="desc">A cheerful round smiling face, with no hair or facial hair, above a shirt collar and orange tie</desc>
+  <defs><clipPath id="round"><circle cx="80" cy="80" r="60"/></clipPath></defs>
+  <circle cx="80" cy="80" r="63" fill="#242320" stroke="#FB521F" stroke-width="5"/>
+  <g clip-path="url(#round)">
+    <!-- Simple symmetrical face; intentionally no hairstyle, eyebrows, or facial hair. -->
+    <circle cx="80" cy="66" r="51" fill="#FAF9F5"/>
+    <ellipse cx="62" cy="60" rx="5.2" ry="6.8" fill="#242320"/>
+    <ellipse cx="98" cy="60" rx="5.2" ry="6.8" fill="#242320"/>
+    <path d="M56 82 C68 101 92 101 104 82" fill="none" stroke="#242320" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- White shirt collar and vivid tie, contained entirely inside round frame. -->
+    <path d="M38 121 Q55 115 67 116 L80 132 L93 116 Q107 115 122 121 L137 164 H23 Z" fill="#242320"/>
+    <path d="M48 115 L65 115 L80 131 L63 142 Z" fill="#FAF9F5"/>
+    <path d="M112 115 L95 115 L80 131 L97 142 Z" fill="#FAF9F5"/>
+    <path d="M80 127 L73 133 L80 142 L87 133 Z" fill="#FB521F"/>
+    <path d="M77 140 H83 L90 165 H70 Z" fill="#FB521F"/>
+  </g>
+</svg>

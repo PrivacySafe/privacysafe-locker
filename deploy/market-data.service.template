@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Ivy Cyber LLC
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Generated into privacysafe-locker-market-data.service by install.py. Installed, not
+# enabled: turn it on after adding the key (tools/market-data/README.md).
+[Unit]
+Description=PrivacySafe Locker market data (public prices, fixed schedule)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=locker-market
+Group=locker-market
+EnvironmentFile=/etc/privacysafe-locker/market-data.env
+LoadCredential=coingecko:/etc/privacysafe-locker/coingecko.key
+WorkingDirectory=__PREFIX__/tools/market-data
+ExecStart=__NODE__ __PREFIX__/tools/market-data/updater.mjs
+Restart=on-failure
+RestartSec=60
+StandardOutput=null
+StandardError=null
+# No core dumps and no swap: the service holds the API key in memory.
+LimitCORE=0
+MemorySwapMax=0
+# Only the public file and its own state are writable. No access to Locker storage,
+# accounts, keys, role configuration or logs.
+ReadWritePaths=__PREFIX__/public-data /var/lib/privacysafe-locker-market
+InaccessiblePaths=-__DATA_ROOT__ -__PREFIX__/roles -__PREFIX__/server/server.conf -/var/log
+StateDirectory=privacysafe-locker-market
+StateDirectoryMode=0700
+UMask=0022
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=no
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+CapabilityBoundingSet=
+AmbientCapabilities=
+MemoryMax=256M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target

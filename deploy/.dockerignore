@@ -1,0 +1,8 @@
+.git
+node_modules
+server/server.conf
+client/config.js
+*.zip
+*.log
+deploy/data
+deploy/config

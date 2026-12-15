@@ -1,0 +1,7 @@
+# OPTIONAL /etc/cron.d/privacysafe-locker-cleanup entry (native GNU/Linux)
+# Install as root, executed as the unprivileged Locker user.
+# This script reads the exact retention and size policies from server.conf.
+*/5 * * * * locker cd /opt/privacysafe-locker/server && /usr/bin/node locker-cleanup.js /opt/privacysafe-locker/server/server.conf >/dev/null 2>&1
+
+# Docker alternative for /etc/cron.d/ (root requires Docker daemon access):
+# */5 * * * * root cd /opt/privacysafe-locker && /usr/bin/docker compose -f deploy/docker-compose.yml run --rm --no-deps -T --entrypoint node locker /app/server/locker-cleanup.js /app/server/server.conf >/dev/null 2>&1

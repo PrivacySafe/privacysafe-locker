@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Ivy Cyber LLC
+# SPDX-License-Identifier: AGPL-3.0-or-later
+[Unit]
+Description=Daily PrivacySafe Locker runtime update
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=6h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

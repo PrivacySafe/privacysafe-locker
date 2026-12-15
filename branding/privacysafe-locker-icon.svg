@@ -1,0 +1,19 @@
+<svg aria-labelledby="t" role="img" version="1.1" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <title id="t">PrivacySafe Locker</title>
+ <defs>
+  <linearGradient id="linearGradient48" x1="33.863" x2="64" y1="48.93" y2="48.93" gradientUnits="userSpaceOnUse" xlink:href="#linearGradient1884"/>
+  <linearGradient id="linearGradient1884">
+   <stop stop-color="#157ee9" offset="0"/>
+   <stop stop-color="#3ecc78" offset="1"/>
+  </linearGradient>
+  <linearGradient id="linearGradient47" x1="33.863" x2="64" y1="48.93" y2="48.93" gradientTransform="rotate(45,64,64)" gradientUnits="userSpaceOnUse" xlink:href="#linearGradient1884"/>
+  <linearGradient id="linearGradient10645" x1="51.714" x2="210.4" y1="99.77" y2="99.77" gradientTransform="matrix(1.2407 -1.258 1.3228 1.3411 -131.85 193.15)" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#ef2008" offset="0"/>
+   <stop stop-color="#ff6428" offset="1"/>
+  </linearGradient>
+ </defs>
+ <path d="m57.766 55.676c-52.759 53.72-51.486 142.91 2.8844 202l61.773-62.633c-2.0334-1.563-3.9867-3.2851-5.8431-5.1671-21.77-22.07-21.91-57.645-0.31402-79.542 21.596-21.897 56.685-21.756 78.454 0.31402 1.8564 1.882 3.5551 3.8623 5.0968 5.9238l57.365-58.164c-58.368-55.191-146.47-56.4-199.42-2.737z" fill="url(#linearGradient10645)"/>
+ <g transform="matrix(4.8838 -4.9517 4.923 4.991 -245.64 381.8)" fill="url(#linearGradient48)" stroke-width="1.7902">
+  <path d="m43.89 22.074c2.5543 5.0029 6.7522 8.9373 11.831 11.02l5.4506 5.4506-5.6569 5.6569 5.6569 5.6569-5.6569 5.6569 8.4853 8.4852 8.4853-8.4852 0.0025-22.499c4.9945-2.1014 9.1212-6 11.644-10.942h-13.058c-1.4398 2.1085-3.8626 3.4911-6.6114 3.4911s-5.1716-1.3826-6.6114-3.4911z" fill="url(#linearGradient47)" stroke-width="1.7902"/>
+ </g>
+</svg>

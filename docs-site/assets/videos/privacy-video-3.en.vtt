@@ -1,0 +1,243 @@
+WEBVTT
+
+NOTE PrivacySafe Locker, video 3: Private by Design, Everywhere Planned timing; re-time to the recorded voiceover.
+
+1
+00:00:02.000 --> 00:00:04.500
+Privacy is not just about documents.
+
+2
+00:00:04.950 --> 00:00:07.026
+It is also about your contacts,
+
+3
+00:00:07.026 --> 00:00:12.450
+your cryptocurrency addresses, your
+photographs and the tools you use every day.
+
+4
+00:00:12.900 --> 00:00:16.525
+PrivacySafe Locker brings these
+together in an application
+
+5
+00:00:16.525 --> 00:00:19.962
+designed to keep sensitive
+information on your device.
+
+6
+00:00:25.912 --> 00:00:30.100
+Sharing a cryptocurrency address
+can reveal more than you intended.
+
+7
+00:00:30.550 --> 00:00:35.967
+It can connect a public blockchain address
+to your identity or contact information.
+
+8
+00:00:36.417 --> 00:00:41.417
+With Locker, you can share receiving
+addresses inside an encrypted contact card.
+
+9
+00:00:41.867 --> 00:00:42.867
+Include Bitcoin,
+
+10
+00:00:42.867 --> 00:00:47.179
+Lightning, Ethereum, Solana, Monero,
+Zcash or supported stablecoins.
+
+11
+00:00:49.629 --> 00:00:53.379
+You can include payment
+amounts, notes and QR codes.
+
+12
+00:00:54.829 --> 00:00:59.413
+Your recipient opens the encrypted
+card and chooses how to pay.
+
+13
+00:01:04.363 --> 00:01:06.425
+Cryptocurrency prices are useful.
+
+14
+00:01:06.875 --> 00:01:12.708
+But checking a price should not tell
+an external service what you are doing.
+
+15
+00:01:13.158 --> 00:01:16.658
+Locker retrieves public market
+prices in shared batches.
+
+16
+00:01:17.108 --> 00:01:21.046
+The same public information is
+retrieved on a regular schedule,
+
+17
+00:01:21.046 --> 00:01:23.046
+independently of your activity.
+
+18
+00:01:24.496 --> 00:01:29.496
+When you calculate a payment amount,
+the calculation happens on your device.
+
+19
+00:01:29.946 --> 00:01:31.508
+Your receiving addresses,
+
+20
+00:01:31.508 --> 00:01:36.758
+payment amounts and individual cryptocurrency
+selections are not sent to CoinGecko.
+
+21
+00:01:37.208 --> 00:01:42.208
+Your device does not need to contact
+CoinGecko to retrieve those prices.
+
+22
+00:01:47.158 --> 00:01:49.721
+Locker does not hold your cryptocurrency.
+
+23
+00:01:50.171 --> 00:01:53.088
+It does not sign or execute transactions.
+
+24
+00:01:53.538 --> 00:01:58.538
+You review payment information and
+complete the payment in your own wallet.
+
+25
+00:01:58.988 --> 00:02:01.238
+Always verify the receiving address,
+
+26
+00:02:01.238 --> 00:02:04.425
+network and amount before
+approving a transaction.
+
+27
+00:02:04.875 --> 00:02:07.375
+Your wallet remains under your control.
+
+28
+00:02:12.325 --> 00:02:18.158
+Sometimes the person you want to share
+with is standing right next to you.
+
+29
+00:02:18.608 --> 00:02:21.707
+Locker can help you share
+directly between nearby
+
+30
+00:02:21.707 --> 00:02:25.692
+devices without sending your
+files through the wider Internet.
+
+31
+00:02:26.142 --> 00:02:28.642
+Pair the devices using camera codes.
+
+32
+00:02:31.092 --> 00:02:33.592
+Compare the emojis on both screens.
+
+33
+00:02:36.042 --> 00:02:38.958
+Then accept and save
+the encrypted transfer.
+
+34
+00:02:41.408 --> 00:02:44.721
+For smaller messages and
+files, you can even transfer
+
+35
+00:02:44.721 --> 00:02:49.408
+encrypted information from one screen
+directly to another device's camera.
+
+36
+00:02:55.358 --> 00:02:59.525
+Locker also includes tools that
+work directly on your device.
+
+37
+00:02:59.975 --> 00:03:02.163
+Generate passwords and passphrases.
+
+38
+00:03:03.612 --> 00:03:05.238
+Create verification codes.
+
+39
+00:03:06.688 --> 00:03:08.771
+Check the integrity of files.
+
+40
+00:03:10.221 --> 00:03:12.908
+Remove supported hidden
+photograph details.
+
+41
+00:03:14.358 --> 00:03:15.958
+Modify your voice.
+
+42
+00:03:17.408 --> 00:03:21.283
+Hide sensitive information from
+people looking at your screen.
+
+43
+00:03:21.733 --> 00:03:24.319
+You can use these tools without sending
+
+44
+00:03:24.319 --> 00:03:27.567
+the information they
+process to another service.
+
+45
+00:03:32.517 --> 00:03:36.454
+PrivacySafe Locker is 100%
+Free/Libre and Open Source Software.
+
+46
+00:03:36.904 --> 00:03:41.487
+You can study its source
+code and run your own Locker.
+
+47
+00:03:42.937 --> 00:03:47.312
+Our browser extension also includes
+its own installed encryption code.
+
+48
+00:03:48.762 --> 00:03:51.723
+Whether you are sharing
+a private document,
+
+49
+00:03:51.723 --> 00:03:56.679
+a wallet address or a personal message,
+the principle remains the same.
+
+50
+00:03:57.129 --> 00:03:59.692
+Keep your information under your control.
+
+51
+00:04:00.142 --> 00:04:01.742
+PrivacySafe Locker.
+
+52
+00:04:02.192 --> 00:04:03.792
+Share without worry.

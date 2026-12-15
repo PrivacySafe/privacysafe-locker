@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Ivy Cyber LLC -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+<title id="title">PrivacySafe Locker Starter tier</title>
+<desc id="desc">A friendly smiling face</desc>
+<circle cx="80" cy="80" r="63" fill="#242320" stroke="#FB521F" stroke-width="5"/>
+<circle cx="80" cy="80" r="51" fill="#FAF9F5"/>
+<ellipse cx="61" cy="70" rx="5.3" ry="7" fill="#242320"/>
+<ellipse cx="99" cy="70" rx="5.3" ry="7" fill="#242320"/>
+<path d="M53 91 C64 111 96 112 107 91" stroke="#242320" stroke-width="7" stroke-linecap="round" fill="none"/>
+<circle cx="44" cy="87" r="5" fill="#FB521F" opacity=".65"/>
+<circle cx="116" cy="87" r="5" fill="#FB521F" opacity=".65"/>
+</svg>

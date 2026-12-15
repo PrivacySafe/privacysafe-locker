@@ -1,0 +1,163 @@
+WEBVTT
+
+NOTE PrivacySafe Locker, video 1: Your Files. Your Keys. Your Privacy. Planned timing; re-time to the recorded voiceover.
+
+1
+00:00:03.000 --> 00:00:08.417
+Every day, we share information that
+was never meant for the whole world.
+
+2
+00:00:08.867 --> 00:00:11.367
+Personal documents. Private photographs.
+
+3
+00:00:11.367 --> 00:00:14.242
+Financial information.
+Confidential messages.
+
+4
+00:00:14.692 --> 00:00:19.141
+But when you upload something
+to an ordinary online service,
+
+5
+00:00:19.141 --> 00:00:23.442
+you may be giving that service
+access to a readable copy.
+
+6
+00:00:23.892 --> 00:00:26.767
+PrivacySafe Locker takes
+a different approach.
+
+7
+00:00:27.217 --> 00:00:30.967
+Your information is encrypted
+before it leaves your device.
+
+8
+00:00:35.917 --> 00:00:39.667
+Locker generates a new
+encryption secret on your device.
+
+9
+00:00:40.117 --> 00:00:42.679
+Your information is encrypted there, too.
+
+10
+00:00:43.129 --> 00:00:48.546
+The server receives encrypted data,
+but not the key needed to read it.
+
+11
+00:00:50.996 --> 00:00:55.746
+When your recipient opens the Locker,
+their device decrypts the information.
+
+12
+00:00:56.196 --> 00:00:58.758
+This is zero-knowledge encrypted sharing.
+
+13
+00:00:59.208 --> 00:01:04.625
+The people running the service do
+not have the keys to your files.
+
+14
+00:01:09.575 --> 00:01:11.658
+Creating a Locker is simple.
+
+15
+00:01:12.108 --> 00:01:15.025
+Choose a file or write a memo.
+
+16
+00:01:17.475 --> 00:01:19.558
+Decide when it should expire.
+
+17
+00:01:23.008 --> 00:01:26.579
+You can limit how many
+times it can be opened,
+
+18
+00:01:26.579 --> 00:01:30.925
+add a passphrase or send the
+encryption key separately.
+
+19
+00:01:35.375 --> 00:01:37.042
+Then share your link.
+
+20
+00:01:40.492 --> 00:01:44.242
+Your recipient does not
+need to create an account.
+
+21
+00:01:56.192 --> 00:01:59.108
+What about the next
+generation of computing?
+
+22
+00:01:59.558 --> 00:02:02.506
+Future quantum computers
+could threaten many of
+
+23
+00:02:02.506 --> 00:02:05.392
+the encryption technologies
+we rely on today.
+
+24
+00:02:05.842 --> 00:02:10.008
+Locker takes a different approach
+to protecting your stored files.
+
+25
+00:02:10.458 --> 00:02:14.521
+It uses AES-256 encryption and
+fresh, randomly generated secrets.
+
+26
+00:02:14.971 --> 00:02:17.764
+The keys protecting
+your files do not depend
+
+27
+00:02:17.764 --> 00:02:21.638
+on the public-key exchanges
+threatened by quantum computers.
+
+28
+00:02:22.088 --> 00:02:25.838
+That is why Locker is designed
+to be quantum-resistant.
+
+29
+00:02:30.788 --> 00:02:32.454
+Your Locker is temporary.
+
+30
+00:02:32.904 --> 00:02:37.488
+When it expires, its encrypted
+content is deleted from the server.
+
+31
+00:02:37.938 --> 00:02:42.104
+You can even create a
+Locker that opens only once.
+
+32
+00:02:45.554 --> 00:02:51.388
+You decide what to share, who receives
+it and how long it remains available.
+
+33
+00:02:51.838 --> 00:02:53.438
+PrivacySafe Locker.
+
+34
+00:02:53.888 --> 00:02:55.488
+Share without worry.

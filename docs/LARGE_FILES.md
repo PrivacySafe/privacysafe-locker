@@ -1,0 +1,27 @@
+<!-- SPDX-FileCopyrightText: 2026 Ivy Cyber LLC -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+# Large files
+
+Locker supports files up to 1920 MiB (about 2 GB) of plaintext: the encrypted file may not exceed 2 GiB, and padding rounds anything larger than 1920 MiB up to 2 GiB, which with each record's authentication tag no longer fits. Large files get exactly the same protection as small ones: encryption on the device in authenticated 1 MiB records, the same padding, and only ciphertext on the server.
+
+## How large files are sent
+Files of 16 MiB or more are encrypted and sent record by record in a segmented upload session (`/up/begin`, `/up/segment`, `/up/finish`). The encryption worker hands each record to the page, which sends it on in segments of at most 8 MiB; no more than four records wait at a time. Neither the browser nor the server ever holds the whole encrypted file in memory. The session runs the same checks as a single upload (anonymous upload token, allowance, limits, deadline, format checks) and spends one token per Locker. A session is not resumable: its capability exists only in memory and dies with the session; if anything fails, the upload stops and starts over. Smaller files use one request. Each segment's reply is read before the next segment is sent, so the browser releases every segment as soon as it is delivered. The person who sends a large file sees their new Locker from the file on their own device; it is not downloaded and decrypted again. The browser extension sends large files the same way, and decrypts large Lockers as they download.
+
+## Time limits
+- Each upload declares its size. Its deadline is `request_timeout_seconds` plus the time to send that size at `ddos.min_upload_bytes_per_second` (default 131072, about 1 Mbit/s), never more than `ddos.max_upload_seconds` (default 6 hours).
+- Uploads without a declared size, or larger than the configured maximum, are refused before any data is read.
+- Progress is checked over a rolling two-minute window after a one-minute grace period; an upload slower than a quarter of the minimum rate is refused. A session idle for two minutes is ended and its temporary file deleted.
+- nginx and Apache timeouts measure inactivity, not total time; total duration and rate are enforced by Locker.
+
+## How large files are received
+For files of 16 MiB or more, the recipient's browser decrypts each record as it arrives, at most 16 MiB ahead of the decryption, and never holds the whole encrypted file. Nothing is shown or saved until every record has been authenticated and the download ends exactly where the last record ends; a truncated, extended or altered Locker is refused. The decrypted file is kept in the browser's own file storage until it is saved.
+
+Where the browser can save straight to a file (Chromium-based browsers on computers: Chrome, Edge, Brave, Opera, Vivaldi), the recipient is offered **Save to a file** as soon as the file's name has been decrypted. After they choose where to save, each record is written to that file as it is authenticated, at most four records ahead of the disk, and the page never holds the file. The browser writes into a temporary copy and puts the file in place only when Locker closes it, which happens only after every record and the exact length have been authenticated. If anything fails (an altered or truncated download, a full disk, a closed tab), only the browser's temporary copy is discarded, so no partial or unverified data ever reaches the chosen file. Locker never deletes the chosen file: if it was an existing file, it keeps its original contents; if it was new, an empty file may remain. (If the browser or the computer stops in the middle, the browser's temporary copy, next to the chosen file and named after it, can remain until the browser cleans it up; it is never given the chosen name.) A choice made after the download has already finished or failed changes nothing either; the page shows the result as usual. Saved this way, nothing decrypted stays in the page: there is no preview, Download or View button, and the file name checks still warn about programs.
+
+A link marked as needing a passphrase keeps its downloaded copy instead, so a mistyped passphrase can be tried again without downloading the Locker (and using a view) again.
+
+## Browser notes
+Private windows, Tor Browser and future mobile apps are supported; Locker never asks anyone to leave private browsing. The decrypted file lives in the browser's own file storage until it is saved, so the largest file a recipient can open in the page depends on that storage (in a private window it is kept in memory). Saving straight to a file avoids that limit where the browser offers it; Firefox, Safari and Tor Browser do not, so there the file opens in the page. The Android app's requirements for saving files are in ANDROID_ARCHITECTURE.md.
+
+## Measured
+`tests/browser/large_file_memory.mjs` measures a send and a receive in Chromium without DevTools network recording (which by itself holds every request body and would hide what Locker does). The release checks record its numbers. At the maximum size (1920 MiB, Chromium, December 2026): sending grew the browser's memory by about 350 MB, the same as at 1 GiB (it does not grow with the file); a recipient who opens the file in the page holds it, about 1.7 GB; a recipient who saves it straight to a file grew by about 230 MB. Both round trips were byte-identical. `SAVE=1` measures saving to a file.

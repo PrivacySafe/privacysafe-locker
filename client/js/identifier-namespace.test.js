@@ -1,0 +1,15 @@
+/* SPDX-FileCopyrightText: 2026 Ivy Cyber LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later */
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'../..'),prefix='n1-00005000-'+'A'.repeat(22)+'.',other='n1-00005001-'+'B'.repeat(22)+'.';
+function worker(file){let out=[];const ctx={Blob,TextEncoder,TextDecoder,Uint8Array,Uint32Array,DataView,ArrayBuffer,JSON,Math,Date,crypto:crypto.webcrypto,postMessage(o){out.push(o)}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.isAbsolute(file)?file:path.join(root,file),'utf8'),ctx);return async(action,fields)=>{out=[];await ctx.plkDispatch({action,id:1,...fields});return out.filter(x=>x.type!=='progress').at(-1);};}
+const XC=require(require('node:path').join(__dirname,'../..','tools','extension-dir.js'));
+const web=worker('client/js/encryption.js'),ext=XC.HAVE_EXT?worker(XC.ext('crypto/encryption.js')):null;
+test('both real workers derive identical namespaced IDs, roundtrip and reject prefix substitution',{skip:XC.SKIP},async()=>{
+ const seed=crypto.randomBytes(32),raw='a private file';const e=await web('encrypt-v2',{seed,namespace:prefix,file:new Blob([raw]),filename:'private.txt',maxPlain:1024});assert.ok(e.encrypted,e.error);assert.ok(e.seed.startsWith(prefix));assert.ok(e.ident.startsWith(prefix));assert.equal(e.ident.length,57);assert.equal((await ext('ident',{seed:e.seed})).ident,e.ident);const file=new Blob([Buffer.from('PSF\0'),e.encrypted]);const d=await ext('decrypt-v2',{seed:e.seed,file});assert.equal(await d.decrypted.text(),raw);assert.ok((await ext('decrypt-v2',{seed:other+e.seed.slice(prefix.length),file})).error);assert.ok((await ext('decrypt-v2',{seed:e.seed.slice(prefix.length),file})).error);const same=await ext('encrypt-v2',{seed,namespace:other,file:new Blob([raw]),maxPlain:1024});assert.notEqual(e.ident.slice(-22),same.ident.slice(-22));
+});
+test('both workers reject unnamespaced encryption and locator derivation',{skip:XC.SKIP},async()=>{for(const w of [web,ext]){const raw=crypto.randomBytes(32);assert.match((await w('encrypt-v2',{seed:raw,file:new Blob(['invalid']),maxPlain:1024})).error,/namespace/);assert.match((await w('ident',{seed:raw.toString('base64url')})).error,/namespace/);}});
+test('namespaced passphrase-only and supplemental passphrase formats keep independent locators and keys',{skip:XC.SKIP},async()=>{
+ for(const passphraseOnly of [true,false]){const e=await web('encrypt-v2',{seed:crypto.randomBytes(32),namespace:prefix,passphrase:'four secret words for this test',passphraseOnly,file:new Blob(['private']),maxPlain:1024});assert.ok(e.encrypted,e.error);assert.ok(e.seed.startsWith(prefix+(passphraseOnly?'~':'+')));assert.equal((await ext('ident',{seed:e.seed})).ident,e.ident);const file=new Blob([Buffer.from('PSF\0'),e.encrypted]);assert.ok((await ext('decrypt-v2',{seed:e.seed,file})).error);const d=await ext('decrypt-v2',{seed:e.seed,file,passphrase:'four secret words for this test'});assert.equal(await d.decrypted.text(),'private');}
+});

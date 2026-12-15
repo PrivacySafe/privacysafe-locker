@@ -1,0 +1,155 @@
+# Generated AI-agent map (http context); same bundled list as Node.
+map $http_user_agent $locker_onion_ai_name {
+    default 0;
+__AI_AGENT_MAP__
+}
+map "$locker_onion_ai_name:$uri" $locker_onion_ai_block {
+    default 0;
+    ~^1:/robots[.]txt$ 0;
+    ~^1:/llms[.]txt$ 0;
+    ~^1: 1;
+}
+map $locker_onion_ai_block $locker_onion_ai_cache {
+    default "";
+    1 "no-store";
+}
+# Loopback-only Tor ingress; do not make this listener public.
+# All onion requests arrive from loopback: do NOT rate-limit by source IP.
+# These are volatile, service-wide safety ceilings, not visitor tracking.
+limit_req_zone $server_name zone=locker_onion_req:1m rate=__ONION_RATE__r/s;
+limit_req_zone $server_name zone=locker_onion_up:1m rate=__ONION_UPLOAD_RATE__r/s;
+limit_conn_zone $server_name zone=locker_onion_conn:1m;
+server {
+    if ($locker_onion_ai_block) { return 403; }
+    add_header X-Robots-Tag "noindex, nofollow, noarchive, nocache, nosnippet, noimageindex, noai, noimageai" always;
+    add_header Cache-Control $locker_onion_ai_cache always;
+
+    listen 127.0.0.1:__TOR_PORT__;
+    server_name __ONION_HOST__;
+    # Privacy: no access log. Request paths include Locker and short-link codes.
+    access_log off;
+    error_log /dev/null crit;
+    # Minimize proxy disk retention; do not inherit caching or buffering.
+    proxy_request_buffering off;
+    proxy_http_version 1.1;
+    proxy_buffering off;
+    proxy_max_temp_file_size 0;
+    proxy_cache off;
+    limit_req_status 429;
+    limit_conn_status 429;
+    limit_req zone=locker_onion_req burst=100 nodelay;
+    limit_conn locker_onion_conn 80;
+    client_max_body_size __BODY_LIMIT__M;
+    client_header_timeout 20s;
+    client_body_timeout 120s;
+    send_timeout 120s;
+    keepalive_timeout 15s;
+    reset_timedout_connection on;
+    proxy_hide_header Cross-Origin-Opener-Policy;
+    proxy_hide_header Cross-Origin-Resource-Policy;
+    proxy_hide_header Origin-Agent-Cluster;
+    proxy_hide_header Permissions-Policy;
+    proxy_hide_header X-Robots-Tag;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
+    add_header Origin-Agent-Cluster "?1" always;
+    add_header Permissions-Policy "camera=(self), microphone=(self), clipboard-read=(self), clipboard-write=(self), web-share=(self), fullscreen=(self), autoplay=(self), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), accelerometer=(), gyroscope=(), magnetometer=(), ambient-light-sensor=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), idle-detection=(), local-fonts=(), encrypted-media=(), publickey-credentials-create=(), publickey-credentials-get=(), otp-credentials=(), window-management=(), browsing-topics=(), attribution-reporting=(), join-ad-interest-group=(), run-ad-auction=(), private-state-token-issuance=(), private-state-token-redemption=(), interest-cohort=(), language-model=(), summarizer=(), writer=(), rewriter=(), proofreader=(), translator=(), language-detector=()" always;
+    # Locker sets Content-Security-Policy, X-Frame-Options, Referrer-Policy, X-Content-Type-Options and
+    # X-DNS-Prefetch-Control itself (one copy each; nginx would only duplicate them).
+    location = /up {
+       limit_req zone=locker_onion_req burst=100 nodelay;
+       limit_req zone=locker_onion_up burst=20 nodelay;
+       proxy_request_buffering off;
+       proxy_http_version 1.1;
+       proxy_pass http://127.0.0.1:8080;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto http;
+       proxy_connect_timeout 5s;
+       proxy_read_timeout 1800s;
+       proxy_send_timeout 120s;
+    }
+    location = /up/begin {  # segmented upload: counts as one upload
+       limit_req zone=locker_onion_req burst=100 nodelay;
+       limit_req zone=locker_onion_up burst=20 nodelay;
+       proxy_request_buffering off;
+       proxy_http_version 1.1;
+       proxy_pass http://127.0.0.1:8080;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto http;
+       proxy_connect_timeout 5s;
+       proxy_read_timeout 1800s;
+       proxy_send_timeout 120s;
+    }
+    location ^~ /up/ {  # segments, finish, abort
+       limit_req zone=locker_onion_req burst=100 nodelay;
+       limit_req zone=locker_onion_up burst=20 nodelay;
+       proxy_request_buffering off;
+       proxy_http_version 1.1;
+       proxy_pass http://127.0.0.1:8080;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto http;
+       proxy_connect_timeout 5s;
+       proxy_read_timeout 1800s;
+       proxy_send_timeout 120s;
+    }
+    location ^~ /store/ {
+       proxy_buffering off;
+       proxy_max_temp_file_size 0;
+       proxy_pass http://127.0.0.1:8080;
+       proxy_hide_header X-Robots-Tag;
+        proxy_hide_header Content-Type;
+       proxy_hide_header Content-Disposition;
+       proxy_hide_header Content-Security-Policy;
+       proxy_hide_header X-Content-Type-Options;
+       proxy_hide_header Referrer-Policy;
+       proxy_hide_header X-Frame-Options;
+       proxy_hide_header Cache-Control;
+       add_header X-Robots-Tag "noindex, nofollow, noarchive, nocache, nosnippet, noimageindex, noai, noimageai" always;
+       add_header Content-Type application/octet-stream always;
+       add_header Content-Disposition attachment always;
+       add_header Content-Security-Policy "default-src 'none'; sandbox" always;
+       add_header X-Content-Type-Options nosniff always;
+       add_header Referrer-Policy no-referrer always;
+    add_header X-Frame-Options DENY always;
+       add_header Cache-Control "private, no-store" always;
+    }
+    location ^~ /api/access/ {
+       proxy_pass http://__ISSUER_ADDR__;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto http;
+       proxy_connect_timeout 5s;
+    }
+    location ^~ /api/provision/ {  # WordPress provisioning manages access: issuer
+       proxy_pass http://__ISSUER_ADDR__;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto http;
+       proxy_connect_timeout 5s;
+    }
+    location = /.well-known/private-token-issuer-directory {
+       proxy_pass http://__ISSUER_ADDR__;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto http;
+       proxy_connect_timeout 5s;
+    }
+    # Public market prices (Crypto & Payments): one file, the same for everyone. No
+    # client address or cookie is passed on and nothing is logged.
+    location = /public-data/market-prices.json {
+        limit_except GET { deny all; }
+        access_log off;
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For "";
+        proxy_set_header X-Real-IP "";
+        proxy_set_header Cookie "";
+        proxy_set_header X-Forwarded-Proto http;
+        proxy_set_header Connection "";
+        proxy_connect_timeout 5s;
+    }
+__ABOUT_MEDIA_ONION__    location / {
+       proxy_pass http://127.0.0.1:8080;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto http;
+       proxy_connect_timeout 5s;
+    }
+}

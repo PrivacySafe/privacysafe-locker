@@ -1,0 +1,64 @@
+[Unit]
+Description=PrivacySafe Locker abuse protection: enforcement helper (the only part with CAP_NET_ADMIN)
+Documentation=file://__PREFIX__/docs/ABUSE_PROTECTION.md
+After=network-pre.target
+Wants=network-pre.target
+Before=privacysafe-locker-guard.service nginx.service apache2.service
+StartLimitIntervalSec=60
+StartLimitBurst=10
+[Service]
+Type=simple
+User=locker-enforce
+Group=locker-enforce
+# Reads abuse.conf itself (root-owned, in /etc); accepts a fixed set of validated requests on its
+# socket, which only the guard's user can open (group locker-enforce).
+ExecStart=__NODE__ __PREFIX__/server/abuse/enforcer.js /etc/privacysafe-locker/abuse.conf
+Restart=always
+RestartSec=2
+# No journal entries: it never prints an address, and its output is discarded anyway.
+StandardOutput=null
+StandardError=null
+UMask=0077
+# /run/privacysafe-locker-enforce (tmpfs; the helper refuses to run otherwise): its socket, and a
+# 0700 staging folder for nft's input files, each deleted at once.
+RuntimeDirectory=privacysafe-locker-enforce
+RuntimeDirectoryMode=0750
+MemoryAccounting=yes
+MemoryMax=256M
+MemorySwapMax=0
+TasksAccounting=yes
+TasksMax=16
+LimitNOFILE=256
+LimitCORE=0
+NoNewPrivileges=yes
+# CAP_NET_ADMIN in the host's network namespace allows far more than editing Locker's table (any
+# firewall rule, routes, interfaces); the kernel does not confine it to one table. This unit
+# confines the process around it: no other capability, no network sockets but netlink and Unix,
+# a read-only system, no home folders, no devices.
+CapabilityBoundingSet=CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_ADMIN
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RemoveIPC=yes
+IPAddressDeny=any
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictSUIDSGID=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=no
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources @mount @debug @module @raw-io @reboot @swap @cpu-emulation @obsolete
+[Install]
+WantedBy=multi-user.target

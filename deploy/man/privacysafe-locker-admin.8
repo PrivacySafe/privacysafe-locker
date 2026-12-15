@@ -1,0 +1,252 @@
+.\" SPDX-FileCopyrightText: 2026 Ivy Cyber LLC
+.\" SPDX-License-Identifier: CC-BY-SA-4.0
+.TH PRIVACYSAFE-LOCKER-ADMIN 8 "2026-11-26" "PrivacySafe Locker 0.3.1" "System Administration"
+.nh
+.SH NAME
+privacysafe-locker-admin \- administer a PrivacySafe Locker server over SSH
+.SH SYNOPSIS
+.B privacysafe-locker-admin
+.I command
+.RI [ arguments ]
+.RB [ \-\-execute ]
+.SH DESCRIPTION
+Administers access, abuse takedowns and maintenance for a PrivacySafe Locker server from a terminal.
+There is no web administration interface. The command reads the server's
+.I server.conf
+and always runs as the service user (normally
+.BR locker ):
+started by root, for example with
+.BR sudo ,
+it switches to that user first, so files it writes stay readable by the service.
+.PP
+Locker sells access to encrypted sharing, never access to files. Nothing here can read, list or decrypt
+anyone's Lockers: access codes, invitations and shop tokens are unrelated to file keys.
+.PP
+Commands that change or delete anything are dry runs until
+.B \-\-execute
+is added. Nothing is logged: commands change current state only and keep no history.
+.SH ACCESS
+Access commands go to the running server over an owner-only local socket; the server performs them with
+the same locks as everything else. Access codes (such as
+.BR PSF-XXXX-XXXX-XXXX )
+and invitations are asked for, or read from standard input, never given on the command line. There are no
+accounts or emails, and nothing is logged.
+.TP
+.BI "invite \-\-tier " TIER " \fR[\fB\-\-invite\-ttl " DAYS \fR]
+Create a one-time invitation for Starter, Plus, Max or Pro, to be redeemed within DAYS days (7 by default).
+The access it sets up has no time limit. It is printed once; only its hash is kept.
+.TP
+.B invite-cancel
+Cancel an unused invitation.
+.TP
+.B access-status
+Whether the access exists (and is set up), its current tier. Nothing about how the person signs in, or whether they made a recovery phrase or revocation code.
+.TP
+.BI "tier-set \-\-tier " TIER
+Change the tier. The current allowance is kept, so changing tiers never resets usage.
+.TP
+.B allowance-reset
+Give back the full upload allowance now.
+.TP
+.B revoke
+Remove access at once and everything for it, keeping no record. Asks you to type REVOKE
+.RB ( \-\-confirm " revoke"
+for automation). Verify the purchase first. The person can do the same with their revocation code. To replace access, revoke it, then invite.
+.SH "SERVICE PLANS"
+.TP
+.B configure
+Run as root. Opens the service plan editor (the same as the installer's): each plan's name, availability,
+uploads (or unlimited), data allowance, allowance period, largest upload, default and longest expiry,
+uploads at once, opens and purchase address; the free-service protection; and the global service limits.
+The change is checked with the server's own rules, written atomically to every service configuration,
+and applied by restarting the services; if the running server does not offer the new plans within a
+minute, the previous configuration is restored. Existing Lockers keep their expiry.
+.TP
+.B "configure \-\-show"
+The configured plans, and whether the running server offers them.
+.TP
+.BI "configure \-\-file " FILE " \-\-yes"
+Apply the plans (and global limits) of a JSON file without questions.
+.TP
+.B "configure \-\-defaults \-\-yes"
+Restore PrivacySafe's recommended plans.
+.TP
+.B uploads-restricted
+Free deployments: how many network addresses have new uploads temporarily restricted (a number only).
+.TP
+.BI "uploads-unrestrict \-\-address " IP " | \-\-all"
+Free deployments: end a temporary upload restriction and forget its counts.
+.SH TIERS AND LIMITS
+.TP
+.B limits-policy
+Show the plans (tiers), the default tier and the server's hard ceilings.
+.TP
+.B limits-show
+Tier and limits in force for one access.
+.TP
+.BI "limits-set \-\-uploads " N " \-\-bytes " N " \-\-max-file " N
+Custom limits for one access, within the server's ceilings.
+.TP
+.B limits-clear
+Return to the tier's limits.
+.SH "WORDPRESS PLUGIN"
+.TP
+.B provision-token
+Create the token for the WordPress plugin. It can create invitations and check, change the tier of or end
+only the access it created. The command prints the token once and the hash to put in
+.IR server.conf .
+.SH "MAINTENANCE"
+.TP
+.B maintenance
+Tidy expired invitations, interrupted operations and old replay records now (the server also does this).
+.TP
+.B doctor
+Read-only checks: permissions, index consistency, no history files, config file privacy. No customer data.
+.TP
+.B \-\-offline
+Run a command while the server is stopped; refused while it runs (it takes the same storage lock).
+.SH "ABUSE REPORTS"
+Abuse is reported on the operator's own page
+.RB ( links.abuse ;
+https://ivycyber.com/abuse for Ivy Cyber's hosted Locker), with the Locker's code shown to the recipient.
+The code cannot open the Locker. Locker sends nothing and keeps no reports.
+Take a reported Locker down with
+.BI "disable " IDENT
+(preview, then
+.BR \-\-execute ).
+.SH "ABUSE PROTECTION"
+These commands talk to the local guard (privacysafe-locker-guard) and run as locker-guard.
+Automatic blocks are temporary (at most 24 hours), kept in memory only and never logged; see
+.IR docs/ABUSE_PROTECTION.md .
+Without an address or network on the command line you are asked for it, and it is not shown.
+.TP
+.B abuse-status
+Backends, defense mode and counts of active blocks; for administrator blocks, the requested,
+generated, loaded (by nginx) and effective (kernel) states. No addresses are shown.
+.TP
+.B abuse-stats
+Aggregate counts for the last 15 minutes.
+.TP
+.BR abuse-list " [" \-\-administrator ]
+The explicit operation that shows the addresses blocked right now, with origin, reason and time left.
+.TP
+.B abuse-doctor
+Checks that inspect rather than assume, each PASS, WARNING, FAIL, NOT CONFIGURED or NOT APPLICABLE:
+the enforcement helper, the table and its scope, expiry of every automatic entry, the administrator
+rules in the kernel and for the web server, whether nginx loaded the current administrator policy
+(FAIL after a failed reload), that timed administrator blocks end without the guard, SYN cookies,
+ASN data, privileges. Exit status 1 on a failure.
+.TP
+.BR "block-ip" " [\fIADDR\fR] (" \-\-duration " \fIT\fR | " \-\-permanent ") [" \-\-persist ]
+.TQ
+.BR "block-network" " [\fICIDR\fR] (" \-\-duration " \fIT\fR | " \-\-permanent ") [" \-\-persist "] [" \-\-allow-broad ]
+.TQ
+.BR "block-asn" " \fIASN\fR (" \-\-duration " \fIT\fR | " \-\-permanent ") [" \-\-yes ]
+Block an address, a network or an autonomous system. A duration (30m, 6h, 7d) or, explicitly,
+.B \-\-permanent
+is required. Timed rules are kept in memory (they survive a guard restart, not a reboot) unless
+.BR \-\-persist .
+Each command reports what the kernel and the web server confirmed, and exits with status 1 if a
+layer could not be confirmed. A timed block ends on time in every layer even if the guard is
+stopped: kernel set elements carry their own timeout, nginx compares the end time with its own
+clock, and the expiry timer (privacysafe-locker-guard-expire.timer) removes ended rules from the
+policy files.
+.B block-asn
+shows what it would cover first.
+.TP
+.BR unblock-ip ", " unblock-network ", " unblock-asn " [" \-\-clear-automatic ]
+Remove a rule at once, confirmed in every layer. An address: also its automatic block and evidence.
+A network: also automatic blocks inside it and all evidence. An ASN: the rule only, unless
+.BR \-\-clear-automatic .
+.TP
+.BR trust-network ", " untrust-network
+Narrow networks that are never blocked.
+.TP
+.BR "defense-mode normal" " | " "elevated \-\-duration" " \fIT\fR | " "emergency \-\-duration" " \fIT\fR"
+Tighter evidence and limits for a while; EMERGENCY also pauses new Lockers. Ends by itself.
+.TP
+.BR clear-automatic " [\fICIDR\fR]"
+Lift automatic blocks now (all, or inside \fICIDR\fR) and clear the evidence.
+.TP
+.BR "asn-dataset install" " [\fIFILE\fR] | " "asn-dataset update" " | " "asn-dataset preview" " \fIASN\fR"
+Install routing data for ASN blocks (or pipe the file on standard input), fetch it from
+.B asn_update_url
+in /etc/privacysafe-locker/abuse.conf, or preview an ASN.
+.SH MAINTENANCE AND CHECKS
+.TP
+.B status
+Counts, sizes and settings at a glance: Lockers stored, uploads in progress, free space, grants by status and tier,
+invitations waiting. No identifiers are shown.
+.TP
+.B doctor
+Check that the configured folders exist with safe permissions, and how full the storage is (a warning from
+70% used; new uploads wait from 85%).
+.TP
+.B privacy-audit
+Read-only check of the privacy settings. It cannot vouch for the host, proxy, backups or snapshots.
+.TP
+.B defense-audit
+Show the rate limits and free space for uploads.
+.TP
+.B temp-cleanup
+Remove unfinished uploads older than 24 hours.
+.TP
+.BI "purge-older " DAYS
+Preview deleting every Locker older than DAYS;
+.B \-\-execute \-\-confirm-all
+deletes them. Lockers already expire by themselves; this is for emergencies such as low disk space.
+.SH FILES
+.TP
+.I /etc/privacysafe-locker/abuse.conf
+The guard's settings.
+.TP
+.I /var/lib/privacysafe-locker-guard/rules.json
+Administrator rules in force (permanent or saved); nothing else.
+.TP
+.I /opt/privacysafe-locker/roles/issuer/server.conf
+.I /opt/privacysafe-locker/roles/upload/server.conf
+In a PRODUCTION deployment (access on), the issuer and upload services' configurations; this command uses
+the issuer's and runs as locker-issuer. Installations may use another
+.BR \-\-prefix .
+.TP
+.I /opt/privacysafe-locker/server/server.conf
+With access off, the one service's configuration (owner root, group locker, mode 0640).
+.TP
+.I /var/lib/privacysafe-locker/<random>/
+Private data: store, temporary, reservations, accounts, short-links (mode 0700, owner locker).
+The random folder name is created once at installation and never changes.
+.TP
+.I /etc/systemd/system/privacysafe-locker-issuer.service
+.I /etc/systemd/system/privacysafe-locker-upload.service
+The service units with access on;
+.I privacysafe-locker.service
+with access off.
+.SH SECRETS AND ROTATION
+Changing
+.B delete_key
+invalidates senders' delete-only keys (Lockers still expire normally). Changing
+.B access.secret
+invalidates grants and invitations; stored Lockers are unaffected. Restart the service after editing
+.IR server.conf .
+.SH EXAMPLES
+.nf
+sudo privacysafe-locker-admin status
+sudo privacysafe-locker-admin invite \-\-tier Plus
+sudo privacysafe-locker-admin revoke
+sudo systemctl restart privacysafe-locker-issuer privacysafe-locker-upload
+.fi
+.SH EXIT STATUS
+0 on success; 1 on an error, which is printed to standard error.
+.SH PRIVACY
+The server keeps no request logs, no IP addresses and no link between access and Lockers. This command shows
+only what the server keeps: see
+.I docs/DATA_INVENTORY.md
+in the source.
+.SH SEE ALSO
+.BR systemctl (1),
+.BR journalctl (1),
+.BR nginx (8),
+.I docs/SELF_HOSTING_GUIDE.md
+.SH AUTHORS
+Ivy Cyber LLC and contributors. PrivacySafe Locker is Free/Libre and Open Source Software under the GNU AGPL
+version 3 or later.

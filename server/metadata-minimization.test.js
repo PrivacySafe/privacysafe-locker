@@ -1,0 +1,9 @@
+/* SPDX-FileCopyrightText: 2026 Ivy Cyber LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later */
+'use strict';
+const test=require('node:test'), assert=require('node:assert/strict'), fs=require('node:fs'), os=require('node:os'), path=require('node:path');
+const links=require('./short-links'), meta=require('./locker-meta');
+function fixture(fn){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'psl-meta-'));try{const c={path:{store: path.join(dir, 'store'),reports:path.join(dir,'reports'),short_links:path.join(dir,'short'),reservations:path.join(dir,'res')},short_links:{enabled:true},maximum_file_size:1024};for(const d of Object.values(c.path))fs.mkdirSync(d);fn(c);}finally{fs.rmSync(dir,{recursive:true,force:true});}}
+const prefix='n1-00005000-'+'A'.repeat(22)+'.',live=prefix+'abcdefghijklmnopqrstuv',dead=prefix+'bcdefghijklmnopqrstuvw';
+test('disabled short links create no records and clean only obsolete mappings',()=>fixture(c=>{fs.writeFileSync(path.join(c.path.store,live),'encrypted');meta.write(c,live,{expires:Date.now()+60000,views:null,opened:0});const a=links.create(c,live),b=links.create(c,dead);c.short_links.enabled=false;assert.equal(links.create(c,live),null);assert.equal(links.resolve(c,a),null);assert.equal(links.cleanup(c).removed,2);assert.equal(fs.existsSync(path.join(c.path.short_links,b)),false);assert.equal(fs.existsSync(path.join(c.path.short_links,dead)),false);assert.equal(fs.existsSync(path.join(c.path.short_links,live)),true);c.short_links.enabled=true;assert.equal(links.resolve(c,a),live);}));
+test('no automatic contact-card alias; runtime configuration remains explicit',()=>{const root=path.join(__dirname,'..');assert.equal(JSON.parse(fs.readFileSync(path.join(__dirname,'server.conf.example'))).short_links.enabled,false);assert.doesNotMatch(fs.readFileSync(path.join(root,'client/js/lock-options.js'),'utf8'),/shortOn\.checked\s*=\s*true/);});

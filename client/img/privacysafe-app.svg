@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Ivy Cyber LLC -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" version="1.1" viewBox="0 0 1024 1024">
+  <defs id="defs8">
+    <linearGradient id="linearGradient1884">
+      <stop stop-color="#157ee9" offset="0" id="stop1" />
+      <stop stop-color="#3ecc78" offset="1" id="stop2" />
+    </linearGradient>
+    <linearGradient id="linearGradient10645-1" x1="51.714" x2="210.4" y1="99.77" y2="99.77" gradientTransform="matrix(5.054853,2.201402e-5,-4.3598655e-6,5.3465557,-151.87818,-50.586668)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ef2008" offset="0" id="stop3" />
+      <stop stop-color="#ff6428" offset="1" id="stop4" />
+    </linearGradient>
+    <linearGradient id="linearGradient11950-1" x1="115.86" x2="301.39" y1="186" y2="186" gradientTransform="matrix(5.4715062,3.4309505e-5,-3.49259e-5,5.4786832,-630.55711,-211.56819)" gradientUnits="userSpaceOnUse" xlink:href="#linearGradient1884" />
+    <linearGradient id="linearGradient11952-8" x1="115.86" x2="301.39" y1="186" y2="186" gradientTransform="matrix(5.7278345,2.2158643e-5,-3.1779135e-5,5.9890273,-690.61354,-446.22868)" gradientUnits="userSpaceOnUse" xlink:href="#linearGradient1884" />
+    <linearGradient id="back_4_" x1="142.5" x2="142.5" y1="184.5" y2="67.5" gradientTransform="matrix(2.6555 0 0 2.6555 -250.27 -206.7)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#181818" offset="0" id="stop5" />
+      <stop stop-color="#253a4b" offset="1" id="stop6" />
+    </linearGradient>
+    <linearGradient id="linearGradient880" x1="1559.3" x2="1559.3" y1="-375.96" y2="-1848.7" gradientTransform="matrix(0.6756,0,0,0.6756,-537.77,1254.4)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#181818" offset="0" id="stop7" />
+      <stop stop-color="#253a4b" offset="1" id="stop8" />
+    </linearGradient>
+  </defs>
+  <path d="M 510.60591,58.614768 C 295.19771,59.065458 118.58289,239.41345 110.59675,467.09464 l 181.55484,8.1e-4 c 8.9294,-130.98614 104.73588,-232.19577 220.1271,-232.53564 115.39225,0.33071 211.20101,101.53775 220.13819,232.53076 l 178.91501,-3.5e-4 C 903.32816,239.12322 726.30491,58.657255 510.61882,58.614384 Z" fill="url(#linearGradient10645-1)" id="path8" style="fill:url(#linearGradient10645-1);stroke-width:1" />
+  <path d="m 3.3982806,532.82671 -8.44e-5,117.58781 1015.1237038,0.002 1e-4,-117.58784 z" fill="url(#linearGradient11950-1)" id="path9" style="fill:url(#linearGradient11950-1);stroke-width:1" />
+  <path d="m 110.60484,716.1679 c 76.4899,149.81142 227.04764,251.4662 399.95799,251.82548 173.21083,-0.0447 324.15497,-101.75975 400.76422,-251.82952 z" fill="url(#linearGradient11952-8)" id="path10" style="fill:url(#linearGradient11952-8);stroke-width:1" />
+</svg>

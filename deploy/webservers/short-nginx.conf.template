@@ -1,0 +1,82 @@
+# Generated AI-agent map (http context); same bundled list as Node.
+map $http_user_agent $locker_short_ai_name {
+    default 0;
+__AI_AGENT_MAP__
+}
+map "$locker_short_ai_name:$uri" $locker_short_ai_block {
+    default 0;
+    ~^1:/robots[.]txt$ 0;
+    ~^1: 1;
+}
+map $locker_short_ai_block $locker_short_ai_cache {
+    default "";
+    1 "no-store";
+}
+# Optional operator-owned second hostname; same Node server, never a third-party shortener.
+server {
+    if ($locker_admin_block) { return 403; }
+    if ($locker_short_ai_block) { return 403; }
+    add_header X-Robots-Tag "noindex, nofollow, noarchive, nocache, nosnippet, noimageindex, noai, noimageai" always;
+    add_header Cache-Control $locker_short_ai_cache always;
+
+  listen 80; listen [::]:80; server_name __SHORT_DOMAIN__ __SHORT_WWW_DOMAIN__;
+  access_log off;
+    error_log /dev/null crit;
+    # Minimize proxy disk retention; do not inherit caching or buffering.
+    proxy_request_buffering off;
+    proxy_http_version 1.1;
+    proxy_buffering off;
+    proxy_max_temp_file_size 0;
+    proxy_cache off;
+  return 301 https://__SHORT_DOMAIN__$request_uri;
+}
+server {
+    if ($locker_admin_block) { return 403; }
+    if ($locker_short_ai_block) { return 403; }
+    add_header X-Robots-Tag "noindex, nofollow, noarchive, nocache, nosnippet, noimageindex, noai, noimageai" always;
+
+  listen 443 ssl; listen [::]:443 ssl; server_name __SHORT_DOMAIN__ __SHORT_WWW_DOMAIN__;
+    # Privacy: no access log. Request paths include Locker and short-link codes.
+    access_log off;
+    error_log /dev/null crit;
+    # Minimize proxy disk retention; do not inherit caching or buffering.
+    proxy_request_buffering off;
+    proxy_http_version 1.1;
+    proxy_buffering off;
+    proxy_max_temp_file_size 0;
+    proxy_cache off;
+  ssl_certificate __CERT__; ssl_certificate_key __KEY__;
+  ssl_protocols TLSv1.3;   # TLS 1.3 only: short links lead to the main site, which is TLS 1.3 only, so older versions add nothing
+    # Key exchange set by the installer: post-quantum hybrids first on OpenSSL 3.5+, P-384 only otherwise; never P-256 or plain X25519.
+    ssl_ecdh_curve __TLS_GROUPS__;
+    ssl_early_data off;
+    ssl_session_tickets off;
+  server_tokens off;
+  add_header Strict-Transport-Security "max-age=31536000" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header Referrer-Policy "no-referrer" always;
+  add_header Cache-Control "no-store" always;
+  add_header X-Frame-Options "DENY" always;
+  proxy_hide_header Cross-Origin-Opener-Policy;
+    proxy_hide_header Cross-Origin-Resource-Policy;
+    proxy_hide_header Origin-Agent-Cluster;
+    proxy_hide_header Permissions-Policy;
+    proxy_hide_header X-Robots-Tag;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
+    add_header Origin-Agent-Cluster "?1" always;
+    add_header Permissions-Policy "camera=(self), microphone=(self), clipboard-read=(self), clipboard-write=(self), web-share=(self), fullscreen=(self), autoplay=(self), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), accelerometer=(), gyroscope=(), magnetometer=(), ambient-light-sensor=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), idle-detection=(), local-fonts=(), encrypted-media=(), publickey-credentials-create=(), publickey-credentials-get=(), otp-credentials=(), window-management=(), browsing-topics=(), attribution-reporting=(), join-ad-interest-group=(), run-ad-auction=(), private-state-token-issuance=(), private-state-token-redemption=(), interest-cohort=(), language-model=(), summarizer=(), writer=(), rewriter=(), proofreader=(), translator=(), language-detector=()" always;
+    add_header X-DNS-Prefetch-Control "off" always;
+    add_header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'none'" always;
+  location ~ "^/s/[A-Za-z0-9_-]{16}$" {
+    proxy_pass http://locker_edge_app;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-For $remote_addr;
+  }
+  location = /robots.txt { proxy_pass http://locker_edge_app; }
+  # A compact link (https://SHORT/#SECRET) asks only for "/": send it to the Locker. The
+  # browser keeps the fragment across the redirect, so the secret never reaches any server.
+  location = / { return 301 https://__DOMAIN__/; }
+  location / { return 404; }
+}

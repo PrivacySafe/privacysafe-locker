@@ -1,0 +1,36 @@
+# Loopback-only Tor ingress, Apache 2.4. The listener is self-contained.
+Listen 127.0.0.1:9080
+<VirtualHost 127.0.0.1:9080>
+    ServerName REPLACE_WITH_YOUR_V3_ONION_HOST
+    # Privacy: no access log. Request paths include Locker and short-link codes.
+    CustomLog /dev/null common
+    ErrorLog /dev/null
+    ProxyRequests Off
+    ProxyAddHeaders Off
+    RequestHeader set X-Forwarded-Proto "http"
+    ProxyPreserveHost On
+    # Tor clients may be slow; do not infer identities from the loopback IP.
+    RequestReadTimeout header=20-40,MinRate=250 body=45,MinRate=128
+    TimeOut 1800
+    ProxyTimeout 1800
+    LimitRequestFields 64
+    LimitRequestBody 29364680
+    # Locker sets its own page headers (one copy each); no HSTS on an onion site.
+    <Location "/store/">
+        Header unset Content-Type
+        Header always set Content-Type "application/octet-stream"
+        Header unset Content-Disposition
+        Header always set Content-Disposition "attachment"
+        Header unset Content-Security-Policy
+        Header always set Content-Security-Policy "default-src 'none'; sandbox"
+        Header unset Cache-Control
+        Header always set Cache-Control "private, no-store"
+    </Location>
+    # Privacy Pass: access, provisioning and token issuance go to the issuer service.
+    ProxyPass /api/provision/ http://127.0.0.1:8080/api/provision/
+    ProxyPass /api/access/ http://127.0.0.1:8080/api/access/
+    ProxyPassReverse /api/access/ http://127.0.0.1:8080/api/access/
+    ProxyPass /.well-known/private-token-issuer-directory http://127.0.0.1:8080/.well-known/private-token-issuer-directory
+    ProxyPass / http://127.0.0.1:8080/
+    ProxyPassReverse / http://127.0.0.1:8080/
+</VirtualHost>

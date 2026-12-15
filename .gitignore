@@ -1,0 +1,28 @@
+# Secrets and per-install configuration: never commit.
+server/server.conf
+client/config.js
+client/js/metrics-config.local.js
+# Dependencies and runtime data
+server/node_modules/
+locker-store/
+locker-temporary/
+locker-reservations/
+locker-short-links/
+build/
+locker-reports/
+
+# Release check records written by tools/release-checks.sh in the project root (the kept
+# record goes in docs/evidence/, which is tracked)
+/release-checks-*.txt
+
+# Built documentation (python3 tools/build-docs-site.py)
+docs-site/dist/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Offline Privacy Pass build output, never include it in source archives.
+server/privacy-pass-lab/vendor/**/lib/
+server/privacy-pass-lab/vendor/**/node_modules/
+server/privacy-pass-lab/vendor/**/*.tsbuildinfo

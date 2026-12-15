@@ -1,0 +1,75 @@
+services:
+  locker:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    logging:
+      driver: "none"
+    ports:
+      - "127.0.0.1:${LOCKER_PORT:-8080}:8080"
+    volumes:
+      - ./data:/data
+      - ./config/server.conf:/app/server/server.conf:ro
+      # Abuse protection: the guard's events folder only (it holds the events socket and nothing
+      # else; the administrator socket stays inside the guard container).
+      - /run/privacysafe-locker-guard:/run/privacysafe-locker-guard
+    group_add:
+      - "${LOCKER_GUARD_EVENTS_GID:-65534}"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 512m
+    memswap_limit: 512m
+    ulimits:
+      core:
+        soft: 0
+        hard: 0
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:8080/settings.json',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  # Abuse protection (docs/ABUSE_PROTECTION.md, "Docker"): the guard, from the same image, with no
+  # network at all and no capabilities. Website-only protection: the host's web server asks it
+  # about each request over the events socket and enforces the administrator rules from the
+  # policy folder itself. deploy/bootstrap-host.py sets LOCKER_GUARD_EVENTS_GID (the host group
+  # of the web server) in deploy/.env and starts it with: docker compose --profile abuse-protection up -d
+  # Administrator commands: docker compose exec guard node /app/server/abuse/cli.js abuse-status
+  guard:
+    profiles: ["abuse-protection"]
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    logging:
+      driver: "none"
+    network_mode: "none"
+    user: "1000:${LOCKER_GUARD_EVENTS_GID:-65534}"
+    entrypoint: ["node", "/app/server/abuse/guard.js", "/app/abuse.conf"]
+    environment:
+      LOCKER_GUARD_CONF: /app/abuse.conf
+    volumes:
+      - ./config/abuse.conf:/app/abuse.conf:ro
+      - ./data/guard:/var/lib/privacysafe-locker-guard
+      - /run/privacysafe-locker-guard:/run/privacysafe-locker-guard
+      - /run/privacysafe-locker-guard-policy:/run/privacysafe-locker-guard-policy
+    tmpfs:
+      - /run/privacysafe-locker-guard-admin:rw,noexec,nosuid,size=1m,mode=0700,uid=1000
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 32
+    mem_limit: 512m
+    memswap_limit: 512m
+    ulimits:
+      core:
+        soft: 0
+        hard: 0
